@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#12151f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ElevaTe">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>ElevaTe — Melhoria Diária</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0d0f14; --card:#161922; --text:#e8eaf0; --muted:#8a92a6;
+  --accent:#d9a441; --accent2:#c98f3a; --good:#5fbf7f; --warn:#e0784f;
+  --line:#262b38; --grad:linear-gradient(135deg,#12151f,#1d2436 55%,#3a3050);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{background:var(--grad);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 16px 60px;clip-path:ellipse(120% 100% at 50% 0)}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:1.5rem}
+.sub{opacity:.85;font-size:.85rem;margin-top:4px}
+.streak{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:8px 14px;text-align:center;min-width:86px}
+.streak b{font-size:1.4rem;display:block}
+.streak span{font-size:.7rem}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);padding:10px 0;margin-top:-34px}
+nav .scroll{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 8px;max-width:860px;margin:0 auto;scrollbar-width:none}
+nav .scroll::-webkit-scrollbar{display:none}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:20px;padding:9px 17px;font-size:.85rem;cursor:pointer;white-space:nowrap;transition:.15s;flex-shrink:0}
+nav button.on{background:var(--accent);color:#171a22;border-color:var(--accent)}
+.tab{display:none;animation:fade .25s}
+.tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card h2{font-size:1.05rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h3{font-size:.95rem;margin-bottom:8px}
+.muted{color:var(--muted);font-size:.82rem;line-height:1.5}
+.check{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;transition:.15s;background:var(--card)}
+.check:hover{border-color:var(--accent)}
+.check.done{background:#17231c;border-color:#2e4a38}
+.check .box{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff}
+.check.done .box{background:var(--good);border-color:var(--good)}
+.check .t{font-size:.9rem}
+.check .d{font-size:.75rem;color:var(--muted)}
+.ringwrap{display:flex;gap:18px;align-items:center}
+.ring{position:relative;width:110px;height:110px;flex-shrink:0}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:1.3rem}
+.ring .num small{font-size:.6rem;color:var(--muted);font-weight:400}
+.hero-verse{background:var(--grad);color:#fff;border-radius:16px;padding:20px;margin-bottom:14px}
+.hero-verse .v{font-size:1.02rem;line-height:1.55;font-style:italic}
+.hero-verse .r{opacity:.85;font-size:.82rem;margin-top:8px}
+input,select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.9rem;background:var(--card);color:var(--text)}
+input[type=number]{width:90px}
+button.btn{background:var(--accent);color:#171a22;border:none;border-radius:10px;padding:10px 18px;font-size:.88rem;cursor:pointer}
+button.btn:hover{filter:brightness(1.1)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:.83rem}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:600;font-size:.75rem;text-transform:uppercase}
+.tag{display:inline-block;border-radius:12px;padding:2px 10px;font-size:.7rem;font-weight:600}
+.tag.g{background:#1c2b22;color:#7fd6a0}.tag.o{background:#2e2416;color:#e6b566}.tag.b{background:#1b2436;color:#8fb4e8}
+.pill{border:1px solid var(--line);border-radius:20px;padding:7px 14px;font-size:.82rem;cursor:pointer;background:var(--card);color:var(--text)}
+.pill.on{background:var(--accent);color:#171a22;border-color:var(--accent)}
+.bars{display:flex;gap:8px;align-items:flex-end;height:110px;padding-top:8px}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bars .bar{width:70%;max-width:34px;background:var(--accent);border-radius:6px 6px 0 0;min-height:3px}
+.bars .lbl{font-size:.62rem;color:var(--muted)}
+.glass{width:34px;height:44px;border:2px solid #4f7cac;border-radius:4px 4px 10px 10px;cursor:pointer;display:inline-block;margin:3px;position:relative;overflow:hidden}
+.glass.full::after{content:"";position:absolute;inset:0;background:#4f7cac;top:25%}
+.puzzle-in{flex:1;min-width:140px}
+ul.tips{list-style:none}
+ul.tips li{padding:8px 0 8px 24px;position:relative;font-size:.87rem;line-height:1.5;border-bottom:1px dashed var(--line)}
+ul.tips li:last-child{border:none}
+ul.tips li::before{content:"✦";position:absolute;left:4px;color:var(--accent2)}
+.ex{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.ex.done{background:#17231c;border-color:#2e4a38}
+.ex .box{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+.ex.done .box{background:var(--good);border-color:var(--good)}
+.ex b{font-size:.9rem}.ex .info{font-size:.78rem;color:var(--muted);margin-top:2px}
+.daytabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.stat{background:#1a1d2b;border:1px solid #2c3350;border-radius:12px;padding:10px 14px;flex:1;min-width:130px}
+.stat b{font-size:1.05rem;display:block;color:#e6b566}
+.stat span{font-size:.72rem;color:var(--muted)}
+.heat{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;max-width:360px}
+.heatcell{aspect-ratio:1/1;border-radius:3px;background:#1a1e28}
+.heatlegend{display:flex;gap:5px;align-items:center;margin-top:10px;font-size:.7rem;color:var(--muted)}
+.heatlegend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+#weightChart svg{width:100%;height:110px;display:block}
+#ringArc{transition:stroke-dashoffset .4s}
+footer{text-align:center;color:var(--muted);font-size:.75rem;padding:20px}
+@media(max-width:600px){header h1{font-size:1.2rem}.ringwrap{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>🐺 ElevaTe</h1>
+      <div class="sub" id="dateline">—</div>
+    </div>
+    <div class="streak"><b id="streakNum">0</b><span>dias de sequência 🔥</span></div>
+  </div>
+</header>
+
+<nav><div class="scroll" id="nav">
+  <button data-t="hoje" class="on">🏠 Hoje</button>
+  <button data-t="sono">😴 Sono</button>
+  <button data-t="calistenia">💪 Calistenia</button>
+  <button data-t="comida">🍽️ Alimentação</button>
+  <button data-t="biblia">📖 Bíblia</button>
+  <button data-t="estudos">🧠 Estudos</button>
+  <button data-t="stats">📈 Progresso</button>
+</div></nav>
+
+<div class="wrap">
+
+<section class="tab on" id="t-hoje">
+  <div class="hero-verse">
+    <div style="font-size:.72rem;opacity:.85;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Versículo de hoje</div>
+    <div class="v" id="hojeVerse">—</div>
+    <div class="r" id="hojeRef">—</div>
+  </div>
+
+  <div class="card">
+    <div class="ringwrap">
+      <div class="ring">
+        <svg width="110" height="110"><circle cx="55" cy="55" r="47" fill="none" stroke="#262b38" stroke-width="9"/><circle id="ringArc" cx="55" cy="55" r="47" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-dasharray="295" stroke-dashoffset="295"/><defs><linearGradient id="g"><stop offset="0" stop-color="#d9a441"/><stop offset="1" stop-color="#e0784f"/></linearGradient></defs></svg>
+        <div class="num"><span id="ringPct">0%</span><small>do dia</small></div>
+      </div>
+      <div>
+        <h3 id="greetMsg">Bom dia! 💪</h3>
+        <p class="muted">Marca os teus hábitos de hoje. Completa 4 ou mais para manter a tua sequência acesa.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>✅ Check-list do dia</h2>
+    <div id="checklist"></div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Missão do dia</h2>
+    <p style="font-size:.95rem;line-height:1.6" id="missao">—</p>
+  </div>
+</section>
+
+<section class="tab" id="t-sono">
+  <div class="card">
+    <h2>😴 Regista o teu sono</h2>
+    <p class="muted" style="margin-bottom:12px">Dormiste 8–10h? O crescimento e a memória consolidam-se enquanto dormes. É o teu superpoder grátis.</p>
+    <div class="row">
+      <div><div class="muted" style="margin-bottom:4px">Deitaste à hora</div><input type="time" id="bedT"></div>
+      <div><div class="muted" style="margin-bottom:4px">Acordaste</div><input type="time" id="wakeT"></div>
+      <button class="btn" onclick="saveSleep()">Guardar</button>
+    </div>
+    <div id="sleepResult" style="margin-top:14px"></div>
+  </div>
+  <div class="card">
+    <h2>📊 Últimos registos</h2>
+    <div class="bars" id="sleepBars"></div>
+    <p class="muted" id="sleepAvg" style="margin-top:10px"></p>
+    <p class="muted" style="margin-top:6px">Barra âmbar = sono suficiente (8h+). Vermelho = pouco sono.</p>
+  </div>
+  <div class="card">
+    <h2>💤 Regras de ouro do sono</h2>
+    <ul class="tips">
+      <li>Horário fixo: deita-te e acorda à mesma hora, inclusive ao fim de semana.</li>
+      <li>Sem ecrãs 45 min antes de dormir — a luz azul engana o cérebro.</li>
+      <li>Quarto escuro e fresco (~18°C) para sono profundo.</li>
+      <li>Cafeína só até ao meio-dia.</li>
+      <li>Se dormires pouco de um dia, não compenses com cochilos longos; compense com rotina.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tab" id="t-calistenia">
+  <div class="card">
+    <h2>💪 Treino de calistenia</h2>
+    <div class="daytabs" id="levelTabs">
+      <button class="pill on" data-l="iniciante">🌱 Iniciante</button>
+      <button class="pill" data-l="intermedio">🔥 Intermédio</button>
+      <button class="pill" data-l="avancado">🚀 Avançado</button>
+    </div>
+    <p class="muted" id="levelDesc"></p>
+    <div class="daytabs" id="dayTabs" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2>📋 Sessão de hoje <span class="muted" id="exDate"></span></h2>
+    <div id="exList"></div>
+    <p class="muted" style="margin-top:8px">Regra de ouro: quando conseguires fazer todas as séries fáceis, aumenta 1–2 repetições na semana seguinte. É assim que o corpo cresce.</p>
+  </div>
+  <div class="card">
+    <h2>🧭 Como progredir</h2>
+    <ul class="tips">
+      <li><b>Sem material nenhum:</b> flexões → flexões diamante → flexões declinadas; agachamentos → afundos → pistol squats.</li>
+      <li><b>Uma barra e um paralelas</b> (ou mesa): dominadas e dips são os teus melhores amigos.</li>
+      <li>Treina 3–4x por semana, deixando 1 dia de descanso entre sessões pesadas.</li>
+      <li>Aquece 5 min: circulares de braços, agachamentos leves, prancha curta.</li>
+      <li>Dor muscular normal; dor aguda nas articulações = descansa e ajusta.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tab" id="t-comida">
+  <div class="card">
+    <h2>📏 O teu perfil</h2>
+    <p class="muted" style="margin-bottom:12px">Os teus números, as tuas metas. Altera se o peso mudar — as metas recalculam-se sozinhas.</p>
+    <div class="row">
+      <div><div class="muted" style="margin-bottom:4px">Altura (cm)</div><input type="number" id="hIn" min="120" max="220"></div>
+      <div><div class="muted" style="margin-bottom:4px">Peso (kg)</div><input type="number" id="wIn" min="30" max="150"></div>
+      <button class="btn" onclick="calcProfile()">Recalcular</button>
+    </div>
+    <div id="profileOut" style="margin-top:14px"></div>
+  </div>
+
+  <div class="card">
+    <h2>🍽️ Comer para crescer</h2>
+    <p class="muted" style="margin-bottom:12px">Para ganhares altura precisas de <b>combustível + proteína + sono</b>. O corpo em crescimento precisa de mais calorias do que um adulto normal — come sempre até estares saciado, nunca com fome.</p>
+    <h3>Prato ideal (repete em todas as refeições principais)</h3>
+    <table>
+      <tr><th>Metade do prato</th><th>1/4 — proteína</th><th>1/4 — hidratos + gordura boa</th></tr>
+      <tr><td class="muted">Fruta ou legume</td><td class="muted">Ovos, frango, peixe, carne, feijão, lentilhas</td><td class="muted">Arroz, batata, massa, pão, aveia + azeite/amendoim</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>🥛 Nutrientes-chave para a altura</h2>
+    <table>
+      <tr><th>Nutriente</th><th>Para quê</th><th>Onde encontrar</th></tr>
+      <tr><td><span class="tag b">Cálcio</span></td><td>Ossos longos mais fortes</td><td>Leite, iogurte, queijos, sardinha, couve</td></tr>
+      <tr><td><span class="tag b">Proteína</span></td><td>Construir músculo e tecido</td><td>Ovos, frango, atum, feijão, amendoim</td></tr>
+      <tr><td><span class="tag b">Zinco</span></td><td>Crescimento celular</td><td>Carnes, ovos, sementes de abóbora, feijão</td></tr>
+      <tr><td><span class="tag b">Vitamina D</span></td><td>Fixa o cálcio no osso</td><td>Sol da manhã + ovos + peixe gordo</td></tr>
+      <tr><td><span class="tag o">Calorias</span></td><td>Energia para crescer</td><td>Aveia, arroz, batata, azeite, bananas, amendoim</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>🗓️ Exemplo de dia de crescimento</h2>
+    <ul class="tips">
+      <li><b>Pequeno-almoço:</b> aveia com leite + banana + amendoim, ou 2–3 ovos com pão.</li>
+      <li><b>Lanche:</b> iogurte + fruta, ou ovo cozido.</li>
+      <li><b>Almoço:</b> arroz/feijão + frango ou peixe + salada + azeite.</li>
+      <li><b>Lanche:</b> sandes de atum/queijo ou batata-doce.</li>
+      <li><b>Jantar:</b> sopa + ovo/queijo + pão. A sopa ajuda a comer vegetais sem esforço.</li>
+      <li><b>Antes de dormir:</b> um copo de leite — cálcio e triptofano ajudam o sono.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>💧 Água de hoje <span id="waterCount" class="muted"></span></h2>
+    <div id="glasses"></div>
+    <p class="muted" style="margin-top:8px">Toca nos copos. Meta: 6–8 por dia. Músculos e ossos são maioritariamente água.</p>
+  </div>
+</section>
+
+<section class="tab" id="t-biblia">
+  <div class="hero-verse">
+    <div style="font-size:.72rem;opacity:.85;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Palavra de hoje</div>
+    <div class="v" id="bibliaVerse" style="font-size:1.15rem">—</div>
+    <div class="r" id="bibliaRef">—</div>
+  </div>
+  <div class="card">
+    <h2>🤔 Reflexão</h2>
+    <p id="reflexao" style="font-size:.95rem;line-height:1.65">—</p>
+  </div>
+  <div class="card">
+    <div class="row">
+      <button class="btn" onclick="shuffleVerse()">🔀 Outro versículo</button>
+      <span class="muted">Guarda este verso no coração e relembra-te dele amanhã.</span>
+    </div>
+  </div>
+  <div class="card">
+    <h2>📚 Planos de leitura sugeridos</h2>
+    <ul class="tips">
+      <li><b>Semanas 1–4:</b> Provérbios (sabedoria diária) + Salmos (oração e força).</li>
+      <li><b>Semanas 5–8:</b> Evangelho de Marcos (a vida de Jesus) + Filipenses.</li>
+      <li><b>Depois:</b> Gálatas, Efésios e Josué — fé prática para o dia-a-dia.</li>
+      <li>Método simples: lê 1 capítulo → anota 1 frase que te marcou → pergunta "como aplico isto hoje?".</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tab" id="t-estudos">
+  <div class="card">
+    <h2>🧩 Puzzle lógico de hoje</h2>
+    <p id="puzzleQ" style="font-size:.95rem;line-height:1.6;margin-bottom:12px">—</p>
+    <div class="row">
+      <input class="puzzle-in" id="puzzleA" placeholder="A tua resposta…">
+      <button class="btn" onclick="checkPuzzle()">Verificar</button>
+    </div>
+    <div id="puzzleMsg" style="margin-top:10px;font-size:.9rem"></div>
+  </div>
+  <div class="card">
+    <h2>🗣️ Desafio de comunicação de hoje</h2>
+    <p id="comChallenge" style="font-size:.95rem;line-height:1.6">—</p>
+    <p class="muted" style="margin-top:10px">Comunicação melhora com repetição diária, não com perfeição. Falha e tenta amanhã.</p>
+  </div>
+  <div class="card">
+    <h2>❓ Cultura geral — pergunta do dia</h2>
+    <p id="gkQ" style="font-size:.95rem;line-height:1.6;margin-bottom:12px">—</p>
+    <div class="row">
+      <button class="btn" onclick="revealGk()">Revelar resposta</button>
+      <span class="muted">Responde na tua cabeça antes de tocar.</span>
+    </div>
+    <p id="gkA" style="display:none;margin-top:12px;font-size:.92rem;line-height:1.6;background:#1a1d2b;border:1px solid #2c3350;border-radius:12px;padding:12px">—</p>
+  </div>
+  <div class="card">
+    <h2>🌍 Curiosidade do dia</h2>
+    <p id="factOfDay" style="font-size:.95rem;line-height:1.6">—</p>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" onclick="shuffleFact()">🔀 Outra curiosidade</button>
+      <span class="muted">Um facto conta-se melhor quando o partilhas com alguém hoje.</span>
+    </div>
+  </div>
+  <div class="card">
+    <h2>🧠 Dica de inteligência do dia</h2>
+    <p id="iqTip" style="font-size:.95rem;line-height:1.6">—</p>
+  </div>
+  <div class="card">
+    <h2>📚 Hábitos que constroem a mente</h2>
+    <ul class="tips">
+      <li><b>Lê 20 minutos por dia</b> — qualquer coisa que gostes. Vocabulário e foco crescem juntos.</li>
+      <li><b>Escreve 1 parágrafo/dia</b> sobre o que aprendeste. Escrever é pensar ordenado.</li>
+      <li><b>Ensina a alguém</b> o que aprendeste — é a melhor forma de saber se entendeste.</li>
+      <li><b>Aprende 1 palavra nova</b> e usa-a na conversa do dia.</li>
+      <li><b>Matemática mental 5 min</b>: somas, percentagens e padrões todos os dias.</li>
+      <li><b>Dormir 8–9h</b> é quando o cérebro guarda tudo o que aprendeste. Sono = estudos.</li>
+      <li><b>Repetição espaçada:</b> revê anotações 1 dia depois, 3 dias depois, 1 semana depois.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tab" id="t-stats">
+  <div class="card">
+    <h2>🗓️ Mapa de hábitos — 90 dias</h2>
+    <p class="muted" style="margin-bottom:12px">Cada quadrado é um dia. Mais âmbar = mais hábitos completos. Toca/(passa o rato) para ver o detalhe.</p>
+    <div class="heat" id="heat"></div>
+    <div class="heatlegend">menos <i style="background:#1a1e28"></i><i style="background:#3d3320"></i><i style="background:#6b5426"></i><i style="background:#99762f"></i><i style="background:#c4913a"></i><i style="background:#e8b054"></i> mais</div>
+  </div>
+  <div class="card">
+    <h2>📅 Últimos 7 dias</h2>
+    <div class="row" id="weekStats"></div>
+  </div>
+  <div class="card">
+    <h2>⚖️ Peso — tendência de crescimento</h2>
+    <div class="row">
+      <input type="number" id="wLogIn" step="0.1" min="30" max="150" placeholder="kg de hoje">
+      <button class="btn" onclick="saveWeight()">Registar</button>
+    </div>
+    <div id="weightChart" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2>🏆 Recordes</h2>
+    <div class="row" id="records"></div>
+  </div>
+</section>
+
+<footer>ElevaTe · melhora 1% todos os dias · os teus dados ficam guardados neste dispositivo</footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dayOfYear(d){return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)}
+let S;try{S=JSON.parse(localStorage.getItem('elevate')||'{}')}catch(e){S={}}
+S.days=S.days||{};S.sleep=S.sleep||[];S.water=S.water||{};S.ex=S.ex||{};S.versesOff=S.versesOff||0;
+S.profile=S.profile||{h:175,w:60};
+S.weights=S.weights||[];S.exDay=S.exDay||{};
+function save(){try{localStorage.setItem('elevate',JSON.stringify(S))}catch(e){}}
+const today=new Date();const TK=dkey(today);const D=S.days[TK]=S.days[TK]||{};
+
+$('#nav').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+b.dataset.t));
+  if(b.dataset.t==='stats')renderStats();
+});
+
+const versiculos=[
+["Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento.","Provérbios 3:5-6"],
+["Porque eu sei os planos que tenho para vocês, planos de bem-estar e não de mal, para dar-vos um futuro e uma esperança.","Jeremias 29:11"],
+["Tudo posso Aquele que me fortalece.","Filipenses 4:13"],
+["Guarda o teu coração, porque dele procedem as fontes da vida.","Provérbios 4:23"],
+["Os que esperam no Senhor renovam as suas forças; sobem as asas como águias.","Isaías 40:31"],
+["Sê forte e corajoso; não temas, porque o Senhor teu Deus é contigo por onde quer que andares.","Josué 1:9"],
+["Transformai-vos pela renovação da vossa mente, para que discernis qual é a vontade de Deus.","Romanos 12:2"],
+["Tudo o que fizerdes, fazei-o de coração, como ao Senhor e não aos homens.","Colossenses 3:23"],
+["Melhor é o bom nome do que as muitas riquezas; e a graça é mais pesada do que o ouro.","Provérbios 22:1"],
+["Dois valem mais do que um; têm melhor galardão do seu trabalho.","Eclesiastes 4:9-10"],
+["Lâmpada para os meus pés é a tua palavra e luz para o meu caminho.","Salmo 119:105"],
+["Como o ferro afia o ferro, assim o homem afia o seu próximo.","Provérbios 27:17"],
+["Não nos cansemos de fazer bem, porque ao tempo próprio ceifaremos, se não desanimarmos.","Gálatas 6:9"],
+["Consagra ao Senhor tudo o que fazes; então os teus planos serão bem sucedidos.","Provérbios 16:3"],
+["Toda a Escritura é inspirada por Deus e útil para ensinar, corrigir e educar.","2 Timóteo 3:16"],
+["O Senhor é o meu pastor; nada me faltará.","Salmo 23:1"],
+["A alegria do Senhor é a nossa força.","Neemias 8:10"],
+["Buscai primeiro o Reino de Deus e a sua justiça, e tudo mais vos será dado.","Mateus 6:33"],
+["Deus é o nosso refúgio e fortaleza, socorro bem presente nas angústias.","Salmo 46:1"],
+["O justo planta-se como palmeira; cresce como cedro no Líbano.","Salmo 92:12"],
+["Filho meu, não te desanimes com a disciplina do Senhor; quando fores corrigido, não o desprezes.","Provérbios 3:11-12"],
+["As tuas palavras foram as minhas palavras, que pus no meu coração.","Jeremias 15:16"],
+["Se as fundações ruínem, que é forte? — O justo na angústia confia.","Provérbios 24:16"],
+["Ele serviu sete anos por Rachel e pareciam-lhe poucos dias, tanto a amava.","Génesis 29:20"],
+["Tudo tem o seu tempo determinado: tempo de calar e tempo de falar.","Eclesiastes 3:1-7"],
+["A resposta branda desvia o furor, mas a palavra dura suscita a ira.","Provérbios 15:1"],
+["Muitas palavras não faltam pecado; quem modera os lábios tem entendimento.","Provérbios 10:19"],
+["Forças tu me dás e grandes obras cumpro — vai, não temas.","Isaías 41:10"],
+["Onde estiver o teu tesouro aí estará o teu coração também.","Mateus 6:21"],
+["Deixa-te guiar pelo Senhor e Ele te dará os desejos do teu coração.","Salmo 37:4"],
+["Entrega o teu caminho ao Senhor; confia nele, e Ele o fará.","Salmo 37:5"],
+["O céu e a terra passarão, mas as minhas palavras não passarão.","Mateus 24:35"],
+["Vinde a mim, todos os que estais cansados e sobrecarregados, e eu vos aliviarei.","Mateus 11:28"],
+["Buscai o Senhor enquanto se pode achar; invocai-o enquanto está perto.","Isaías 55:6"],
+["Mais vale um punhado com descanso do que dois punhados com trabalho e aflição de espírito.","Eclesiastes 4:6"],
+["Os ferimentos fiéis são o beijo de quem ama de verdade.","Provérbios 27:6"],
+["Quem cobre uma falta demonstra amor; quem neles insiste separa até os melhores amigos.","Provérbios 17:9"],
+["O coração alegre é bom médico, mas o espírito abatido seca os ossos.","Provérbios 17:22"],
+["Quem anda em sinceridade anda seguro; quem desvia os caminhos será descoberto.","Provérbios 10:9"],
+["Melhor é o pouco do justo, com paz, do que um grande tesouro com inquietação.","Provérbios 15:16"],
+["Lança o teu pão sobre as águas, que depois de muitos dias o voltarás a achar.","Eclesiastes 11:1"],
+["O prudente vê o mal e esconde-se; os inexperientes passam e sofrem a pena.","Provérbios 22:3"],
+["Inclina o teu ouvido à sabedoria e presta atenção aos meus conselhos.","Provérbios 22:17"],
+["Tenho o Senhor sempre diante de mim; nada abala o que permanece firme.","Salmo 16:8"],
+["As misericórdias do Senhor não se esgotam: renovam-se cada manhã. Grande é a tua fidelidade.","Lamentações 3:22-23"],
+["Lançai sobre Ele toda a vossa ansiedade, porque Ele cuida de vós.","1 Pedro 5:7"],
+["Provai e vede quão bom é o Senhor; feliz o homem que nele se refugia.","Salmo 34:8"],
+["Se Deus é por nós, quem será contra nós?","Romanos 8:31"],
+["Nada é impossível para Deus.","Lucas 1:37"],
+["Quando passares pelas águas, estarei contigo; quando pelos rios, não te submergirão.","Isaías 43:2"],
+["Não vos inquieteis pelo amanhã — o amanhã terá-se-á por si o seu próprio mal.","Mateus 6:34"],
+["Fiel é Deus, que vos chamou; e Ele o fará: nenhuma das coisas que prometeu falhou.","1 Coríntios 1:9"],
+["Grande paz têm os que amam a tua lei, e nada os faz tropeçar.","Salmo 119:165"],
+["O amor é paciente, o amor é bondoso; não tem inveja, não se ufana.","1 Coríntios 13:4"],
+["Sobre tudo o mais, vestiu-vos de amor, que é o vínculo da perfeição.","Colossenses 3:14"],
+["O justo viverá pela fé.","Romanos 1:17"],
+["De manhã ouves o meu clamor, Senhor; de manhã te apresento a minha oração.","Salmo 5:3"],
+["Escondei a vostra vida com Cristo em Deus — nada vos tocará por fora.","Colossenses 3:3"],
+["Sem mim não podeis dar fruto; quem permanece em mim dou um fruto muito mais.","João 15:5"],
+["Nenhuma arma forjada contra ti prevalecerá; toda língua que te acusar, condenarás.","Isaías 54:17"],
+["Duas coisas te peço: não me negues a palavra antes de eu morrer — guarda-a dentro de mim.","Salmo 17:15 (paráfrase)"],
+["Que os meus olhos vejam o bem do Teu servo, e o meu coração se encha de alegria.","Salmo 21:2 (paráfrase)"]
+];
+const reflexoes=[
+"Escreve numa frase o que este verso diz a ti <i>hoje</i>, não em geral. Depois escolhe um passo pequeno para o cumprires.",
+"Repete este verso em voz alta 3 vezes. Que palavra saltou-te aos olhos? Medita nela.",
+"Pensa em alguém que precisa disto. Quem é? Conta-lhe ou reza por essa pessoa hoje.",
+"Se o dia correr mal, este verso é a âncora. Decide agora o que vais repetir quando a pressão chegar.",
+"Liga este verso a uma meta tua: sono, treino, estudos ou família. Que ligação faz?"
+];
+const puzzles=[
+{q:"Qual é o próximo número? 2, 4, 8, 16, __",a:["32"]},
+{q:"Qual é o próximo número? 1, 4, 9, 16, 25, __",a:["36"]},
+{q:"Um bastão e uma bola custam 1,10€. O bastão custa 1,00€ mais que a bola. Quanto custa a bola?",a:["0,05","0.05","5 cêntimos","5 centimos","5"]},
+{q:"Qual é o próximo número? 3, 6, 12, 24, __",a:["48"]},
+{q:"Todos os meses têm pelo menos 28 dias. Quantos meses têm 28 dias?",a:["12","doze"]},
+{q:"Qual é o próximo número? 2, 3, 5, 9, 17, __",a:["33"]},
+{q:"Qual é o próximo número? 1, 1, 2, 3, 5, 8, 13, __",a:["21"]},
+{q:"Se 5 máquinas fazem 5 peças em 5 minutos, quantas peças fazem 100 máquinas em 100 minutos?",a:["100","cem"]},
+{q:"Qual é o próximo número? 100, 50, 25, 12.5, __",a:["6,25","6.25"]},
+{q:"Qual é o próximo número? 7, 14, 28, 56, __",a:["112"]},
+{q:"Quando o João tinha 8 anos, o pai tinha 30. Agora o João tem 20. Quantos anos tem o pai?",a:["42"]},
+{q:"Se 3 gatos apanham 3 ratos em 3 minutos, quantos ratos apanham 6 gatos em 6 minutos?",a:["12","doze"]},
+{q:"Quantas vezes se pode subtrair o número 5 ao número 25?",a:["1","uma","uma vez"]},
+{q:"Qual é o próximo número? 100, 96, 88, 72, __",a:["40"]},
+{q:"Metade da metade de 200 é igual a quanto?",a:["50","cinquenta"]},
+{q:"Um comboio eléctrico corre a 100 km/h para o norte e o vento sopra para o sul. Para que lado pende a bandeira do comboio?",a:["nenhum","nenhuma","ninguem","ninguém"," nenhuma","pende para tras","para trás","atrás","trás","ningum"]},
+{q:"Qual pesa mais: 1 quilo de algodão ou 1 quilo de ferro?",a:["igual","pesam igual","o mesmo","mesmo"]},
+{q:"Soma todos os números de 1 a 100. Qual é o resultado?",a:["5050"]},
+{q:"Qual é o próximo número? 2, 6, 18, 54, __",a:["162"]},
+{q:"Qual é o próximo número? 16, 25, 36, 49, __",a:["64"]},
+{q:"Três amigos dividem 20 balas em partes iguais. Quantas sobram?",a:["2","duas"]},
+{q:"Rápido: 1000 + 40 + 1000 + 30 + 1000 + 20 + 1000 + 10 = ?",a:["4100"]},
+{q:"Qual é o próximo número? 81, 27, 9, 3, __",a:["1","um","uma"]},
+{q:"Está uma galinha no cimo de um telhado e bota 3 ovos. Se o telhado tem 45 graus, para que lado rola o primeiro ovo?",a:["nenhum","nenhuma","ninguem","ninguém","fica"]},
+{q:"Qual é o próximo número? 1, 3, 6, 10, 15, __",a:["21"]},
+{q:"Um lápis e uma borracha custam 1,20€. A borracha custa 1,00€ menos que o lápis. Quanto custa a borracha?",a:["0,10","0.10","10 cêntimos","10 centimos","10"]},
+{q:"Quantos dias tem um ano bissexto?",a:["366"]},
+{q:"Qual é o próximo número? 4, 9, 16, 25, 36, __",a:["49"]}
+];
+const comChallenges=[
+"Fala durante 60 segundos, sem parar, sobre o teu dia. Grava-te no telemóvel e ouve depois. O que melhoravas?",
+"Elogia 2 pessoas hoje — com especificidade: não \"és fixe\", mas \"gostei de como explicaste isto\".",
+"Usa 3 palavras novas que aprendeste esta semana numa conversa real.",
+"Pratica escuta total: na próxima conversa, guarda o telemóvel, olha nos olhos e só depois responde.",
+"Explica um conceito difícil (da escola, da fé, de um jogo) numa explicação de 3 frases, como se o ouvinte tivesse 10 anos.",
+"Inicia tu uma conversa com alguém que não conheces bem. Só precisas de uma pergunta aberta.",
+"Conta uma história engraçada do teu passado em 90 segundos. Tem início, meio e fim.",
+"Faz uma pergunta \"porquê\" a algo que assumiste hoje. Discute sem vencer — só perceber.",
+"Apresenta a primeira frase de uma apresentação em voz alta, com energia, 3 vezes seguidas.",
+"Responde a uma crítica sem te defenderes: agradece e pergunta \"podes dar-me um exemplo?\"."
+];
+const iqTips=[
+"<b>Lê 20 minutos hoje.</b> Ficção ou não — o hábito constrói vocabulário, foco e empatia. 20 min/dia ≈ 20 horas/ano de leitura.",
+"<b>Escreve 1 parágrafo</b> sobre o que aprendeste esta semana. Escrever organiza o pensamento; quem escreve lembra-se 3x mais.",
+"<b>Ensina hoje</b> algo que sabes a alguém (irmão, primo, amigo). Se travares, é sinal do que ainda não dominas — volta lá.",
+"<b>Repetição espaçada:</b> revisita uma anotação antiga de 1 semana. O cérebro guarda o que volta a encontrar.",
+"<b>Matemática mental 5 min:</b> multiplica por 7 na cabeça, calcula 15% de vários valores. Agilidade numérica = confiança.",
+"<b>Dorme 8–9h hoje.</b> É durante o sono profundo que o cérebro transfere o que aprendeste para memória longa. Dormir é estudar.",
+"<b>Aprende 1 palavra nova</b> e usa-a antes de hoje acabar. Vocabulário é ferramenta de pensamento, não enfeite.",
+"<b>Fazer perguntas é inteligência:</b> hoje faz 3 perguntas \"porquê\" antes de aceitar uma explicação.",
+"<b>Joga xadrez ou um puzzle</b> 10 minutos. Não é o jogo que te faz melhor — é o hábito de pensar antes de agir.",
+"<b>Reduz o ruído:</b> 30 min sem rede social. O tédio alimenta a criatividade e o foco profundo."
+];
+const facts=[
+"Cleópatra viveu mais perto da invenção do iPhone do que da construção da Grande Pirâmide de Gizé.",
+"O mel nunca estraga: em tumbas egípcias encontrou-se mel de 3,000 anos ainda comestível.",
+"Existem mais árvores na Terra do que estrelas na Via Láctea.",
+"O coração de uma baleia-azul pesa ~180 kg — do tamanho de um carro pequeno.",
+"Um relâmpago é cerca de 5 vezes mais quente do que a superfície do Sol.",
+"Ada Lovelace foi a primeira programadora da história — no século XIX, antes de as máquinas existirem.",
+"Os polvos têm três corações e sangue azul.",
+"Os EUA compraram o Alaska à Rússia em 1867 por 7,2 milhões de dólares — menos de 2 cêntimos por hectare.",
+"Shakespeare criou ou popularizou cerca de 1,700 palavras em inglês.",
+"A Grande Pirâmide de Gizé foi a estrutura mais alta do mundo durante ~3,800 anos.",
+"A Austrália perdeu uma guerra contra emus em 1932: os emus literalmente 'venceram'.",
+"Os flamingos são cor-de-rosa por causa da comida — carotenoides de camarões e algas.",
+"O teu coração bate cerca de 100,000 vezes por dia.",
+"A luz do Sol demora 8 min e 20 s a chegar à Terra: sempre que o vês, estás a ver o passado.",
+"O cérebro consome ~20% da energia do corpo, apesar de pesar só ~2%.",
+"No sono profundo o cérebro encolhe ligeiramente para 'lavar' toxinas — o sistema glinfático.",
+"A Universidade de Oxford é mais antiga do que o Império Asteca.",
+"As vacas têm melhores amigas: quando se separam, o coração delas acelera.",
+"A Rússia é maior do que o planeta Plutão em diâmetro.",
+"A Finlândia tem mais saunas do que carros.",
+"O Canadá tem mais de 800,000 lagos — mais do que qualquer outro país.",
+"A língua da girafa tem ~45 cm e é escura, para não queimar ao comer folhas.",
+"Os tubarões são mais antigos do que as árvores — e mais antigos do que os anéis de Saturno.",
+"Um dia em Vénus dura mais do que um ano venusiano — o planeta roda devagar demais.",
+"As bananas são ligeiramente radioactivas por causa do potássio-40.",
+"O primeiro SMS da história (1992) foi: 'Merry Christmas'.",
+"O teclado QWERTY foi desenhado para abrandar datilógrafos e travar as máquinas de escrever.",
+"O Harry Potter foi rejeitado por cerca de 12 editoras antes do primeiro 'sim'.",
+"Beethoven conduziu a estreia da 9.ª Sinfonia quando já estava surdo.",
+"A Torre Eiffel é pintada à mão de 7 em 7 anos — são ~60 toneladas de tinta.",
+"O português é falado por ~260 milhões de pessoas em vários continentes.",
+"Um bebé nasce com ~300 ossos; o adulto tem 206 — muitos fundem-se ao crescer.",
+"Os teus ossos renovam-se quase por completo a cada ~10 anos.",
+"O estômago cria uma camada nova de muco a cada ~2 semanas para não se digerir a si próprio.",
+"O DNA de uma só célula, esticado, media ~2 metros.",
+"A Fossa das Marianas (~11 km de profundidade) é tão fundo que cabia o Everest lá dentro.",
+"O som viaja na água cerca de 4 vezes mais rápido do que no ar.",
+"As abelhas conseguem reconhecer rostos humanos.",
+"O Monte Everest cresce alguns milímetros por ano — a tectónica não pára.",
+"O deserto do Saara tem área quase igual à dos EUA continental.",
+"As Cataratas de Vitória chamam-se localmente 'Mosi-oa-Tunya' — a fumega que troveja."
+];
+const gkPerguntas=[
+["Qual é o maior deserto do mundo?","A Antárctida (~14 milhões de km², deserto frio). O maior deserto QUENTE é o Saara."],
+["Quantos ossos tem o corpo humano adulto?","206. Um bebé nasce com ~300 — muitos fundem-se ao crescer."],
+["Qual é o animal mais rápido do planeta?","O falão-peregrino, em mergulho: até ~320–390 km/h. Em terra, o guepardo (~120 km/h)."],
+["Quem pintou a Mona Lisa?","Leonardo da Vinci — guarda-se no Louvre, em Paris."],
+["Qual é o país mais populoso do mundo?","A Índia (~1,45 mil milhões), que ultrapassou a China em 2023."],
+["Quantos corações tem um polvo?","Três: dois bombiam sangue pelas brânquias e um pelo resto do corpo."],
+["Qual é o metal líquido à temperatura ambiente?","O mercúrio. (E o gálio derrete na palma da mão.)"],
+["Qual é a capital da Austrália?","Camberra — não Sydney, não Melbourne."],
+["Quantos planetas há no Sistema Solar?","8. Plutão foi reclassificado como planeta-anão em 2006."],
+["Qual é o maior país do mundo em área?","A Rússia — ~17 milhões de km², maior que Plutão em diâmetro."],
+["O que mede a escala Richter?","A magnitude — a energia libertada — de um terremoto."],
+["Quem foi o primeiro ser humano no espaço?","Yuri Gagarin, a 12 de Abril de 1961."],
+["Qual é o rio mais longo do mundo?","Tradição: o Nilo (~6,650 km). Ciência: o Amazonas briga pelo lugar — depende de onde se conta a nascente e a foz."],
+["O que é um ano-luz?","Uma DISTÂNCIA: o que a luz percorre num ano (~9,46 mil milhões de km)."],
+["Em que país nasceu o futebol moderno?","Inglaterra — as primeiras regras escritas saíram de lá em 1863."],
+["Quem chegou ao Brasil em 1500?","Pedro Álvares Cabral, em 22 de Abril."],
+["Qual é o maior animal que já viveu na Terra?","A baleia-azul — até ~30 metros e ~150 toneladas."],
+["Que país tem mais fusos horários?","A França: 12, por causa dos seus territórios ultramarinos."],
+["O que é a Fossa das Marianas?","O ponto mais profundo dos oceanos (~11 km), no Pacífico — cabia o Everest dentro, com folga."],
+["Quantas horas tem um ano?","8,760 horas (365 dias). Em ano bissexto: 8,784."],
+["Qual é o mamífero mais longevo?","A baleia-da-Groenlândia — algumas passam dos 200 anos."],
+["O que significa 'Renascimento'?","'Renascer' — o movimento que reacendeu as artes e ciências na Europa (séc. XIV–XVII)."],
+["Qual é a língua com mais falantes Nativos?","O mandarim (~940 milhões). Contando segundas línguas, o inglês lidera."],
+["Onde fica o Monte Everest?","Na fronteira entre o Nepal e o Tibete (China), no Himalaia — 8,849 metros."]
+];
+function renderFact(){
+  S.factsOff=S.factsOff||0;
+  $('#factOfDay').textContent=facts[(dseeds+S.factsOff)%facts.length];
+}
+function shuffleFact(){S.factsOff=(S.factsOff||0)+1;save();renderFact();}
+function renderGk(){
+  const [q,a]=gkPerguntas[dseeds%gkPerguntas.length];
+  $('#gkQ').textContent=q;$('#gkA').textContent='💡 '+a;$('#gkA').style.display='none';
+}
+function revealGk(){$('#gkA').style.display='block'}
+
+const planos={
+ iniciante:{
+  desc:"3 treinos por semana (ex.: segunda, quarta, sexta). Corpo inteiro em cada sessão. Sem equipamento obrigatório.",
+  dias:[
+   {nome:"Treino A",ex:[
+    ["Flexões de braços","3 séries × 8–12 reps","Apoia as mãos um pouco mais alargar que os ombros; corpo em linha reta. Se for difícil, faz com joelhos no chão ou mãos apoiadas numa mesa."],
+    ["Agachamentos","3 séries × 12–15 reps","Pés à largura dos ombros, desce como se fosses sentar, joelhos para fora. Costas retas."],
+    ["Remada na mesa (ou toalha na porta)","3 séries × 8–10 reps","Deita-te por baixo de uma mesa firme e puxa o corpo para cima. Quanto mais baixo o ângulo, mais difícil."],
+    ["Prancha","3 × 25–40 segundos","Cotovelos sob os ombros, abdómen apertado, ancas não sobem nem descem."],
+    ["Ponte de glúteos","3 séries × 12–15 reps","Deitado, sobe a anca apertando os glúteos. Segura 2s em cima."]]},
+   {nome:"Treino B",ex:[
+    ["Afundos (lunges)","3 séries × 8 por perna","Um pé à frente, desce o joelho de trás quase ao chão. Tronco ereto."],
+    ["Flexões inclinadas","3 séries × 10–12 reps","Mãos apoiados numa mesa/bancada alta. Vai descendo a altura ao longo das semanas."],
+    ["Superman","3 séries × 10–12 reps","Deitado de barriga para baixo, eleva braços e pernas ao mesmo tempo. Fortalece a zona lombar."],
+    ["Prancha lateral","2 × 20s por lado","Apoia um antebraço e o pé, corpo em linha reta."],
+    ["Elevação de pernas deitado","3 séries × 10 reps","Deitado, sobe as pernas até 90° sem descolar a zona lombar do chão."]]}
+  ]},
+ intermedio:{
+  desc:"4 treinos por semana: Empurrar / Puxar / Pernas+Core / Livre. Precisas de uma barra (ou porta) e de paralelas (ou mesa firme).",
+  dias:[
+   {nome:"Dia 1 — Empurrar",ex:[
+    ["Dips (paralelas)","4 séries × 6–10 reps","Inclina o tronco à frente para sentir o peito. Ombro a doer? Reduz a amplitude."],
+    ["Pike push-ups","3 séries × 8–12 reps","Anca alta, corpo em V, cabeça toca o chão entre as mãos. Constrói ombros para handstand."],
+    ["Flexões diamante","3 séries × 8–12 reps","Mãos juntas formando um losango. Foco no tríceps e peito interno."],
+    ["Flexão declinada (pés elevados)","3 séries × 8–12 reps","Pés numa cama/cadeira. Mais peito e ombros."],
+    ["Extensão de tríceps na barra baixa","3 séries × 8–10 reps"]]},
+   {nome:"Dia 2 — Puxar",ex:[
+    ["Dominadas (pull-ups)","4 séries × 4–8 reps","Pegada à largura dos ombros. Sem baloiçar. Se não consegues: usa elástico ou desce devagar (negativas de 5s)."],
+    ["Remada australiana","3 séries × 10–12 reps","Debaixo de uma barra baixa, puxa o peito até à barra."],
+    ["Remada a uma mão (mochila com livros)","3 séries × 8 por braço","Apoia-te numa cadeira e puxa com o braço, cotovelo junto ao corpo."],
+    ["Rosca bíceps com mochila","3 séries × 10 reps"],
+    ["Face pulls com toalha na porta","2 séries × 12 reps"]]},
+   {nome:"Dia 3 — Pernas + Core",ex:[
+    ["Pistol squat progressão","3 séries × 5–8 por perna","Agacha numa perna só até conseguir com apoio; depois sozinho, aos poucos, até completo."],
+    ["Bulgarian split squats","3 séries × 8 por perna","Pé de trás elevado. O rei das pernas sem peso."],
+    ["Nordic curl (parceiro ou sofá)","3 séries × 5–8 reps","Joelhos fixos, desce o tronco devagar. Isquiotibiais de aço."],
+    ["Elevações de pernas suspenso","3 séries × 8–12 reps","Na barra, joelhos ao peito sem baloiçar."],
+    ["Prancha + toque no ombro","3 séries × 20 toques","Prancha estável, ombros paralelos ao chão."]]},
+   {nome:"Dia 4 — Livre / Fraco",ex:[
+    ["Repete o teu dia mais fraco","—","Escolhe o dia (empurrar/puxar/pernas) que menos treinaste e repete com +1 série nos exercícios base."],
+    ["Trabalho de mobilidade","10 min","Ombros, ancas e tornozelos. O que não treinas, enrijece."]]}
+  ]},
+ avancado:{
+  desc:"5 treinos por semana com habilidade + força. Foco em dominadas lastradas, muscle-up, handstand e front lever.",
+  dias:[
+   {nome:"Habilidade — Muscle-up",ex:[
+    ["Explosive pull-ups (peito à barra)","5 séries × 3–5 reps","Puxa até a barra ficar na altura do peito — é o músculo do muscle-up."],
+    ["Dips profundos com transição","4 séries × 5 reps","Desce controlado, sobe com os punhos a rodar por cima da barra."],
+    ["Muscle-up negativo","3 séries × 3–5 reps","Do topo, desce devagar. Constrói a força que falta."],
+    ["Rosca invertida na barra baixa","3 × 8"]]},
+   {nome:"Força — Puxar pesado",ex:[
+    ["Dominadas lastradas / com parceiro","5 séries × 3–6 reps"],
+    ["Dominadas arqueira (archer)","4 séries × 4–6 por lado","Um braço esticado ao lado; prepara dominadas a um braço."],
+    ["Front lever tuck","5 × 10–15s segurados","Corpo em alavanca frontal, ancas em linha, joelhos ao peito — abre a forma aos poucos."],
+    ["Face pulls pesados","3 × 12"]]},
+   {nome:"Habilidade — Handstand",ex:[
+    ["Handstand contra a parede","5 × 30–45s","Punhos firmes, corpo em linha, costelas fechadas."],
+    ["Handstand livre (wall walks)","6 tentativas","Sai da parede devagar, recupera com uma perna. Frequência > volume."],
+    ["Pike push-ups elevados","3 × 8"],
+    ["Handstand push-up negativo","3 × 3–5"]]},
+   {nome:"Pernas explosivas",ex:[
+    ["Pistol squats completos lastrados","4 × 5–8 por perna"],
+    ["Saltos verticais máximos","4 × 5","Amortecer rápido e saltar o máximo. Qualidade, não cansaço."],
+    ["Nordic curl completos","3 × 8"],
+    ["Elevações de gémeos a uma perna em degrau","3 × 15"]]},
+   {nome:"Core de aço",ex:[
+    ["L-sit na paralelas/barra","5 × 15–25s"],
+    ["Toes-to-bar","4 × 8–12"],
+    ["Hollow rocks + hollow hold","3 × 20 + 40s"],
+    ["Planche lean","4 × 15s"]]}
+  ]}
+};
+
+const items=[
+ ["sleep","😴 Sono — dormir 8h ou mais","Regista no separador Sono"],
+ ["workout","💪 Treino de calistenia","Completa a sessão do dia"],
+ ["food","🍽️ Alimentação — 5 refeições + água","Come para crescer"],
+ ["bible","📖 Bíblia — leitura + reflexão","Versículo do dia na app"],
+ ["mind","🧠 Estudo — puzzle, cultura geral + comunicação","Separador Estudos"],
+];
+function renderChecklist(){
+  const c=$('#checklist');c.innerHTML='';
+  items.forEach(([k,t,d])=>{
+    const el=document.createElement('div');
+    el.className='check'+(D[k]?' done':'');
+    el.innerHTML=`<div class="box">${D[k]?'✓':''}</div><div><div class="t">${t}</div><div class="d">${d}</div></div>`;
+    el.onclick=()=>{D[k]=!D[k];save();renderChecklist();renderRing();renderStreak();};
+    c.appendChild(el);
+  });
+}
+function renderRing(){
+  const n=items.filter(([k])=>D[k]).length,pct=Math.round(n/items.length*100);
+  $('#ringPct').textContent=pct+'%';
+  $('#ringArc').style.strokeDashoffset=295-(295*pct/100);
+}
+function renderStreak(){
+  let streak=0;const d=new Date();
+  const cnt=dt=>{const day=S.days[dkey(dt)];return day?items.filter(([k])=>day[k]).length:0};
+  if(cnt(d)<4)d.setDate(d.getDate()-1);
+  while(cnt(d)>=4&&streak<365){streak++;d.setDate(d.getDate()-1)}
+  $('#streakNum').textContent=streak;
+}
+function renderGreet(){
+  const h=today.getHours();
+  $('#greetMsg').textContent=h<12?"Bom dia! 💪":h<18?"Boa tarde! 🔥":"Boa noite! 🌙";
+}
+
+const missions=[
+"Faz 10 flexões em qualquer momento do dia — em 3 momentos diferentes, não de uma vez.",
+"Beba 2 copos de água antes de qualquer sumo ou refrigerante.",
+"Ambiente limpo, mente limpa: arruma o teu quarto ou mesa em 5 minutos.",
+"Manda mensagem a alguém da família só para saber como está. Sem motivo especial.",
+"Fica 2 minutos sem nada: sem telemóvel, sem música. Só pensa. O cérebro adora isto.",
+"Termina uma frase por escrito: \"Esta semana eu vou…\" e guarda para reler no domingo.",
+"Corre, salta ou caminha rápido 10 minutos antes do banho.",
+"Explica em voz alta uma coisa que aprendeste esta semana, como se ensinares alguém."
+];
+const dseeds=dayOfYear(today);
+function renderVerse(){
+  const idx=(dseeds+S.versesOff)%versiculos.length;
+  const [v,r]=versiculos[idx];
+  $('#hojeVerse').textContent='"'+v+'"';$('#hojeRef').textContent='— '+r;
+  $('#bibliaVerse').textContent='"'+v+'"';$('#bibliaRef').textContent='— '+r;
+  $('#reflexao').innerHTML=reflexoes[idx%reflexoes.length];
+}
+function shuffleVerse(){S.versesOff++;save();renderVerse();}
+function renderMission(){$('#missao').textContent=missions[dseeds%missions.length];}
+
+function parseT(s){const[a,b]=s.split(':').map(Number);return a*60+b}
+function saveSleep(){
+  const bt=$('#bedT').value,wt=$('#wakeT').value;
+  if(!bt||!wt)return;
+  const h=((parseT(wt)-parseT(bt)+1440)%1440)/60;
+  S.sleep.push({d:TK,bed:bt,wake:wt,h:Math.round(h*10)/10});
+  if(S.sleep.length>30)S.sleep=S.sleep.slice(-30);
+  save();renderSleep();
+}
+function renderSleep(){
+  const last=S.sleep.slice(-7);
+  $('#sleepBars').innerHTML=last.map(l=>{
+    const hPct=Math.min(100,l.h/12*100);
+    const col=l.h>=8?'var(--accent)':'#e05c5c';
+    return `<div class="b"><div style="font-size:.65rem;font-weight:700">${l.h}h</div><div class="bar" style="height:${hPct}%;background:${col}"></div><div class="lbl">${l.d.slice(5)}</div></div>`;
+  }).join('')||'<p class="muted">Sem registos ainda — guarda o teu primeiro sono acima.</p>';
+  if(last.length){
+    const avg=last.reduce((s,x)=>s+x.h,0)/last.length;
+    $('#sleepAvg').innerHTML=`Média dos últimos ${last.length} registos: <b style="color:${avg>=8?'var(--accent)':'#e05c5c'}">${avg.toFixed(1).replace('.',',')}h</b> — ${avg>=8?"dentro do alvo ✅":"abaixo do alvo de 8h"}`;
+  }else $('#sleepAvg').innerHTML='';
+  if(S.sleep.length){
+    const l=S.sleep[S.sleep.length-1];
+    const ok=l.h>=8;
+    $('#sleepResult').innerHTML=`<span class="tag ${ok?'g':'o'}">${l.h}h de sono</span> <span class="muted" style="margin-left:8px">${ok?"Excelente! O corpo e o cérebro agradeceram.":"Pouco. Tenta deitar 30–45 min mais cedo amanhã."}</span>`;
+  }
+}
+
+let curLevel=(()=>{try{return localStorage.getItem('elevate_level')||'iniciante'}catch(e){return'iniciante'}})();
+function setLevel(l){
+  curLevel=l;try{localStorage.setItem('elevate_level',l)}catch(e){}
+  document.querySelectorAll('#levelTabs .pill').forEach(p=>p.classList.toggle('on',p.dataset.l===l));
+  renderExercises();
+}
+$('#levelTabs').addEventListener('click',e=>{const p=e.target.closest('.pill');if(p)setLevel(p.dataset.l)});
+function curDayIdx(){
+  const plan=planos[curLevel];
+  const def=dseeds%plan.dias.length;
+  const sel=S.exDay[curLevel];
+  return (sel==null||sel>=plan.dias.length)?def:sel;
+}
+function renderExercises(){
+  const plan=planos[curLevel];
+  $('#levelDesc').textContent=plan.desc;
+  const dt=$('#dayTabs');dt.innerHTML='';
+  plan.dias.forEach((d,i)=>{
+    const p=document.createElement('button');
+    p.className='pill'+(i===curDayIdx()?' on':'');
+    p.textContent=d.nome;
+    p.onclick=()=>{S.exDay[curLevel]=i;save();renderExercises();};
+    dt.appendChild(p);
+  });
+  const day=plan.dias[curDayIdx()];
+  $('#exDate').textContent='· '+day.nome;
+  const Skey=TK+'_'+curLevel+'_'+curDayIdx();S.ex[Skey]=S.ex[Skey]||{};
+  const list=$('#exList');list.innerHTML='';
+  day.ex.forEach(([nome,series,dica],i)=>{
+    const done=S.ex[Skey][i];
+    const el=document.createElement('div');
+    el.className='ex'+(done?' done':'');
+    el.innerHTML=`<div class="box">${done?'✓':''}</div><div><b>${nome}</b> <span class="muted">· ${series}</span>${dica?`<div class="info">💡 ${dica}</div>`:''}</div>`;
+    el.onclick=()=>{S.ex[Skey][i]=!S.ex[Skey][i];save();renderExercises();};
+    list.appendChild(el);
+  });
+}
+
+function calcProfile(){
+  S.profile.h=+$('#hIn').value||175;
+  S.profile.w=+$('#wIn').value||60;
+  save();
+  const m=S.profile.h/100,w=S.profile.w;
+  const bmi=w/(m*m);
+  const bmiTxt=bmi<18.5?"abaixo do peso — come ainda mais":bmi<=25?"normal — espaço perfeito para crescer":"acima do normal — foca proteína e treino";
+  const pLow=Math.round(w*1.6),pHigh=Math.round(w*2);
+  const kcalLow=Math.round((w*30+200)/100)*100,kcalHigh=kcalLow+600;
+  $('#profileOut').innerHTML=`
+    <div class="row">
+      <div class="stat"><b>${bmi.toFixed(1).replace('.',',')}</b><span>IMC — ${bmiTxt}</span></div>
+      <div class="stat"><b>${pLow}–${pHigh} g</b><span>proteína/dia (alvo p/ crescer)</span></div>
+      <div class="stat"><b>~${kcalLow.toLocaleString('pt')}–${kcalHigh.toLocaleString('pt')}</b><span>kcal/dia para crescer</span></div>
+    </div>
+    <p class="muted" style="margin-top:10px">Com ${w} kg: ${pHigh} g de proteína ≈ 4 ovos + 1 copo de leite + 1 lata de atum + feijão no almoço. É atingível todos os dias.</p>`;
+}
+function renderWater(){
+  const w=S.water[TK]||0;S.water[TK]=w;
+  const g=$('#glasses');g.innerHTML='';
+  $('#waterCount').textContent=w+'/8 copos';
+  for(let i=0;i<8;i++){
+    const el=document.createElement('div');
+    el.className='glass'+(i<w?' full':'');
+    el.onclick=()=>{S.water[TK]=i+1===w?i:i+1;save();renderWater()};
+    g.appendChild(el);
+  }
+}
+
+const pz=puzzles[dseeds%puzzles.length];
+$('#puzzleQ').textContent=pz.q;
+$('#comChallenge').textContent=comChallenges[dseeds%comChallenges.length];
+$('#iqTip').innerHTML=iqTips[dseeds%iqTips.length];
+function checkPuzzle(){
+  const v=$('#puzzleA').value.trim().toLowerCase().replace(/\s+/g,'');
+  const ok=pz.a.some(a=>a.toLowerCase().replace(/\s+/g,'')===v);
+  if(ok&&!D.pz){D.pz=1;save();}
+  $('#puzzleMsg').innerHTML=ok
+    ?'<span class="tag g">✓ Correto!</span> <span class="muted">O teu cérebro acabou de ganhar uma conexão nova.</span>'
+    :'<span class="tag o">Quase!</span> <span class="muted">Pensa nos padrões — a diferença entre os números costuma ser a chave. Amanhã há outro.</span>';
+}
+$('#puzzleA').addEventListener('keydown',e=>{if(e.key==='Enter')checkPuzzle()});
+
+/* ---------- PROGRESSO ---------- */
+const HEAT=['#1a1e28','#3d3320','#6b5426','#99762f','#c4913a','#e8b054'];
+function countDayOf(k){const day=S.days[k];return day?items.filter(([x])=>day[x]).length:0}
+function bestStreak(){
+  let best=0,run=0,prev=null;
+  Object.keys(S.days).sort().forEach(k=>{
+    if(countDayOf(k)>=4){
+      run=(prev&&(new Date(k)-new Date(prev))/864e5===1)?run+1:1;
+      prev=k;
+    }else{run=0;prev=null}
+    if(run>best)best=run;
+  });
+  return best;
+}
+function renderHeat(){
+  const g=$('#heat');g.innerHTML='';
+  const frag=document.createDocumentFragment();
+  for(let i=90;i>=0;i--){
+    const d=new Date(today);d.setDate(d.getDate()-i);
+    const n=countDayOf(dkey(d));
+    const c=document.createElement('div');
+    c.className='heatcell';
+    c.style.background=HEAT[n];
+    c.title=d.toLocaleDateString('pt-PT',{day:'numeric',month:'short'})+' — '+n+'/5 hábitos';
+    frag.appendChild(c);
+  }
+  g.appendChild(frag);
+}
+function renderWeek(){
+  const days=[];for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);days.push(S.days[dkey(d)]||{})}
+  const ls=S.sleep.slice(-7);
+  const avg=ls.length?ls.reduce((s,x)=>s+x.h,0)/ls.length:null;
+  const box=(v,l)=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`;
+  $('#weekStats').innerHTML=
+    box(avg?avg.toFixed(1).replace('.',',')+'h':'—','sono médio (7 dias)')+
+    box(days.filter(x=>x.workout).length+'/7','treinos')+
+    box(days.filter(x=>x.bible).length+'/7','dias de Bíblia')+
+    box(days.filter(x=>x.food).length+'/7','dias de alimentação');
+}
+function saveWeight(){
+  const v=+$('#wLogIn').value;
+  if(!v)return;
+  S.weights=S.weights.filter(w=>w.d!==TK);
+  S.weights.push({d:TK,kg:v});
+  if(S.weights.length>60)S.weights=S.weights.slice(-60);
+  save();$('#wLogIn').value='';renderWeights();
+}
+function renderWeights(){
+  const W=S.weights.slice(-14);
+  const el=$('#weightChart');
+  if(W.length<2){el.innerHTML='<p class="muted">Regista o peso em 2+ dias para veres a tendência. Para crescer: subir devagar (~0,2–0,5 kg/semana) enquanto comes e dormes bem.</p>';return;}
+  const ks=W.map(w=>w.kg),mn=Math.min(...ks)-1,mx=Math.max(...ks)+1;
+  const w=320,h=110,pad=8;
+  const pts=W.map((x,i)=>[pad+i*(w-2*pad)/(W.length-1),h-pad-(x.kg-mn)*(h-2*pad)/(mx-mn)]);
+  const path=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const last=W[W.length-1],first=W[0];
+  const diff=(last.kg-first.kg).toFixed(1).replace('.',',');
+  const up=last.kg>=first.kg;
+  el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+    <path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    ${pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="var(--accent)"/>`).join('')}
+  </svg>
+  <p class="muted" style="margin-top:6px">${last.kg} kg hoje · <b style="color:${up?'var(--good)':'#e05c5c'}">${up?'+':''}${diff} kg</b> desde ${first.d.slice(5)}.</p>`;
+}
+function renderRecords(){
+  const workouts=Object.keys(S.days).filter(k=>S.days[k].workout).length;
+  const puzzles=Object.keys(S.days).filter(k=>S.days[k].pz).length;
+  const nights=S.sleep.filter(x=>x.h>=8).length;
+  $('#records').innerHTML=
+    `<div class="stat"><b>🔥 ${bestStreak()}</b><span>melhor sequência (dias)</span></div>`+
+    `<div class="stat"><b>${workouts}</b><span>treinos concluídos</span></div>`+
+    `<div class="stat"><b>${puzzles}</b><span>puzzles resolvidos</span></div>`+
+    `<div class="stat"><b>${nights}</b><span>noites com 8h+</span></div>`;
+}
+function renderStats(){renderHeat();renderWeek();renderWeights();renderRecords();}
+
+$('#dateline').textContent=today.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})+' · '+today.getFullYear();
+$('#hIn').value=S.profile.h;$('#wIn').value=S.profile.w;
+calcProfile();
+renderGreet();renderChecklist();renderRing();renderStreak();
+renderVerse();renderMission();renderSleep();renderExercises();renderWater();renderFact();renderGk();renderStats();
+if('serviceWorker' in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
