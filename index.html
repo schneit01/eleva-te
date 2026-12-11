@@ -93,6 +93,8 @@ ul.tips li::before{content:"✦";position:absolute;left:4px;color:var(--accent2)
 .heatlegend i{width:12px;height:12px;border-radius:3px;display:inline-block}
 #weightChart svg{width:100%;height:110px;display:block}
 #ringArc{transition:stroke-dashoffset .4s}
+.bignum{font-size:3.4rem;font-weight:800;color:var(--accent);line-height:1.1}
+button.btn.off{background:transparent;border:1px solid var(--line);color:var(--text)}
 footer{text-align:center;color:var(--muted);font-size:.75rem;padding:20px}
 @media(max-width:600px){header h1{font-size:1.2rem}.ringwrap{flex-direction:column;align-items:flex-start}}
 </style>
@@ -116,6 +118,7 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;padding:20px}
   <button data-t="biblia">📖 Bíblia</button>
   <button data-t="estudos">🧠 Estudos</button>
   <button data-t="stats">📈 Progresso</button>
+  <button data-t="fumo">🚭 Sem Fumo</button>
 </div></nav>
 
 <div class="wrap">
@@ -343,7 +346,7 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;padding:20px}
     <h2>🗓️ Mapa de hábitos — 90 dias</h2>
     <p class="muted" style="margin-bottom:12px">Cada quadrado é um dia. Mais âmbar = mais hábitos completos. Toca/(passa o rato) para ver o detalhe.</p>
     <div class="heat" id="heat"></div>
-    <div class="heatlegend">menos <i style="background:#1a1e28"></i><i style="background:#3d3320"></i><i style="background:#6b5426"></i><i style="background:#99762f"></i><i style="background:#c4913a"></i><i style="background:#e8b054"></i> mais</div>
+    <div class="heatlegend">menos <i style="background:#1a1e28"></i><i style="background:#3d3320"></i><i style="background:#6b5426"></i><i style="background:#99762f"></i><i style="background:#c4913a"></i><i style="background:#e8b054"></i><i style="background:#f7cf7a"></i> mais</div>
   </div>
   <div class="card">
     <h2>📅 Últimos 7 dias</h2>
@@ -363,6 +366,46 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;padding:20px}
   </div>
 </section>
 
+<section class="tab" id="t-fumo">
+  <div class="card">
+    <h2>🚭 Contagem de dias sem fumo</h2>
+    <div style="text-align:center;padding:10px 0 6px">
+      <div class="bignum" id="smokeCur">—</div>
+      <div class="muted" id="smokeCurLbl">dias sem fumar</div>
+      <div class="row" style="justify-content:center;margin-top:18px">
+        <button class="btn off" id="smokeNo" onclick="markSmoke(0)">✓ Marcar: dia sem fumo</button>
+        <button class="btn off" id="smokeYes" onclick="markSmoke(1)">💨 Marquei: fumei hoje</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="stat"><b id="smokeTotal">—</b><span>dias sem fumo no total</span></div>
+      <div class="stat"><b id="smokeBest">—</b><span>melhor corrente (dias)</span></div>
+      <div class="stat"><b id="smokeLast">—</b><span>última vez que fumou</span></div>
+      <div class="stat"><b id="smokeSave">—</b><span>economizado (€)</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>⚙️ Configuração</h2>
+    <div class="row">
+      <div><div class="muted" style="margin-bottom:4px">Começou a deixar de fumar em</div><input type="date" id="smokeStart"></div>
+      <div><div class="muted" style="margin-bottom:4px">€/dia que gastava (opcional)</div><input type="number" id="smokePPD" step="0.1" min="0" placeholder="ex.: 4"></div>
+      <button class="btn" onclick="saveSmokeCfg()">Guardar</button>
+    </div>
+    <p class="muted" style="margin-top:10px">A data de início é o ponto de partida da contagem. O valor em €/dia calcula quanto já poupou.</p>
+  </div>
+  <div class="card">
+    <h2>📅 Marcar um dia passado</h2>
+    <div class="row">
+      <input type="date" id="smokeDate">
+      <button class="btn off" onclick="markSmokeOn(dateVal(),1)">💨 Fumei</button>
+      <button class="btn off" onclick="markSmokeOn(dateVal(),0)">✓ Sem fumo</button>
+    </div>
+    <p class="muted" style="margin-top:10px">Para registar dias que ficaram por marcar. Marcar "sem fumo" hoje também acende o hábito 🚭 na check-list do dia.</p>
+  </div>
+</section>
+
 <footer>ElevaTe · melhora 1% todos os dias · os teus dados ficam guardados neste dispositivo</footer>
 </div>
 
@@ -374,6 +417,7 @@ let S;try{S=JSON.parse(localStorage.getItem('elevate')||'{}')}catch(e){S={}}
 S.days=S.days||{};S.sleep=S.sleep||[];S.water=S.water||{};S.ex=S.ex||{};S.versesOff=S.versesOff||0;
 S.profile=S.profile||{h:175,w:60};
 S.weights=S.weights||[];S.exDay=S.exDay||{};
+S.smokeDays=S.smokeDays||{};S.smoke=S.smoke||{};
 function save(){try{localStorage.setItem('elevate',JSON.stringify(S))}catch(e){}}
 const today=new Date();const TK=dkey(today);const D=S.days[TK]=S.days[TK]||{};
 
@@ -382,6 +426,7 @@ $('#nav').addEventListener('click',e=>{
   document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+b.dataset.t));
   if(b.dataset.t==='stats')renderStats();
+  if(b.dataset.t==='fumo')renderSmoke();
 });
 
 const versiculos=[
@@ -589,6 +634,73 @@ function renderGk(){
 }
 function revealGk(){$('#gkA').style.display='block'}
 
+/* ---------- SEM FUMO ---------- */
+function dateVal(){return $('#smokeDate').value||TK}
+function parseD(k){return new Date(k+'T00:00:00')}
+function dList(a,b){const out=[];const d=parseD(a);const end=parseD(b);while(d<=end){out.push(dkey(d));d.setDate(d.getDate()+1)}return out}
+function smokeCur(){
+  const s=S.smoke||{};
+  const keys=Object.keys(S.smokeDays).sort();
+  let limit=s.start||(keys.length?keys[0]:null);
+  if(!limit)return null;
+  if(S.smokeDays[TK]===1)return 0;
+  let n=0;const d=new Date(today);
+  while(dkey(d)>=limit&&dkey(d)<=TK){
+    if(S.smokeDays[dkey(d)]===1)break;
+    n++;d.setDate(d.getDate()-1);
+  }
+  return n;
+}
+function smokeStats(){
+  const s=S.smoke||{};
+  const keys=Object.keys(S.smokeDays).sort();
+  let from=s.start||(keys.length?keys[0]:null);
+  if(!from)return null;
+  if(from>TK)from=TK;
+  const list=dList(from,TK);
+  const smoked=list.filter(k=>S.smokeDays[k]===1);
+  let best=0,run=0;
+  list.forEach(k=>{if(S.smokeDays[k]===1){run=0}else{run++;if(run>best)best=run}});
+  return {total:list.length-smoked.length,best,lastSmoked:smoked.length?smoked[smoked.length-1]:null,pqd:s.ppd||0};
+}
+function renderSmoke(){
+  const s=S.smoke=S.smoke||{};
+  $('#smokeStart').value=s.start||'';
+  $('#smokePPD').value=s.ppd||'';
+  if(!$('#smokeDate').value)$('#smokeDate').value=TK;
+  const t=S.smokeDays[TK];
+  $('#smokeNo').className='btn'+(t===0?'':' off');
+  $('#smokeNo').textContent=t===0?'✓ Dia sem fumo (marcado)':'✓ Marcar: dia sem fumo';
+  $('#smokeYes').className='btn'+(t===1?'':' off');
+  $('#smokeYes').textContent=t===1?'💨 Hoje fumei (marcado)':'💨 Marquei: fumei hoje';
+  const cur=smokeCur();
+  $('#smokeCur').textContent=cur==null?'—':cur;
+  $('#smokeCurLbl').textContent=cur==null?'define a data de início em ⚙️ Configuração':(t===1?'fumou hoje — a corrente recomeça amanhã':'dias seguidos sem fumar 🔥');
+  const st=smokeStats();
+  if(st){
+    $('#smokeTotal').textContent=st.total;
+    $('#smokeBest').textContent=st.best;
+    if(st.lastSmoked){
+      const dd=Math.round((parseD(TK)-parseD(st.lastSmoked))/864e5);
+      $('#smokeLast').textContent=st.lastSmoked.slice(5)+(dd===0?' (hoje)':' · há '+dd+'d');
+    }else $('#smokeLast').textContent='nunca! 🎉';
+    $('#smokeSave').textContent=st.pdq?('€ '+(st.total*st.pqd).toFixed(2).replace('.',',')):'—';
+  }else{$('#smokeTotal').textContent='—';$('#smokeBest').textContent='—';$('#smokeLast').textContent='—';$('#smokeSave').textContent='—'}
+}
+function markSmoke(v){
+  S.smokeDays[TK]=v;D.smoke=(v===0);save();renderSmoke();renderChecklist();renderRing();renderStreak();
+}
+function markSmokeOn(k,v){
+  S.smokeDays[k]=v;if(k===TK)D.smoke=(v===0);
+  save();renderSmoke();renderChecklist();renderRing();renderStreak();
+}
+function saveSmokeCfg(){
+  S.smoke=S.smoke||{};
+  S.smoke.start=$('#smokeStart').value||'';
+  S.smoke.ppd=+$('#smokePPD').value||0;
+  save();renderSmoke();renderRecords();
+}
+
 const planos={
  iniciante:{
   desc:"3 treinos por semana (ex.: segunda, quarta, sexta). Corpo inteiro em cada sessão. Sem equipamento obrigatório.",
@@ -668,6 +780,7 @@ const items=[
  ["food","🍽️ Alimentação — 5 refeições + água","Come para crescer"],
  ["bible","📖 Bíblia — leitura + reflexão","Versículo do dia na app"],
  ["mind","🧠 Estudo — puzzle, cultura geral + comunicação","Separador Estudos"],
+ ["smoke","🚭 Sem fumo — marcar o dia","Separador 🚭 Sem Fumo"],
 ];
 function renderChecklist(){
   const c=$('#checklist');c.innerHTML='';
@@ -675,7 +788,13 @@ function renderChecklist(){
     const el=document.createElement('div');
     el.className='check'+(D[k]?' done':'');
     el.innerHTML=`<div class="box">${D[k]?'✓':''}</div><div><div class="t">${t}</div><div class="d">${d}</div></div>`;
-    el.onclick=()=>{D[k]=!D[k];save();renderChecklist();renderRing();renderStreak();};
+    el.onclick=()=>{
+      if(k==='smoke'){
+        if(D.smoke){D.smoke=false;delete S.smokeDays[TK]}
+        else{D.smoke=true;S.smokeDays[TK]=0}
+      }else D[k]=!D[k];
+      save();renderChecklist();renderRing();renderStreak();renderSmoke();
+    };
     c.appendChild(el);
   });
 }
@@ -826,7 +945,7 @@ function checkPuzzle(){
 $('#puzzleA').addEventListener('keydown',e=>{if(e.key==='Enter')checkPuzzle()});
 
 /* ---------- PROGRESSO ---------- */
-const HEAT=['#1a1e28','#3d3320','#6b5426','#99762f','#c4913a','#e8b054'];
+const HEAT=['#1a1e28','#3d3320','#6b5426','#99762f','#c4913a','#e8b054','#f7cf7a'];
 function countDayOf(k){const day=S.days[k];return day?items.filter(([x])=>day[x]).length:0}
 function bestStreak(){
   let best=0,run=0,prev=null;
@@ -862,7 +981,8 @@ function renderWeek(){
     box(avg?avg.toFixed(1).replace('.',',')+'h':'—','sono médio (7 dias)')+
     box(days.filter(x=>x.workout).length+'/7','treinos')+
     box(days.filter(x=>x.bible).length+'/7','dias de Bíblia')+
-    box(days.filter(x=>x.food).length+'/7','dias de alimentação');
+    box(days.filter(x=>x.food).length+'/7','dias de alimentação')+
+    box(days.filter(x=>x.smoke).length+'/7','dias sem fumo');
 }
 function saveWeight(){
   const v=+$('#wLogIn').value;
@@ -893,11 +1013,13 @@ function renderRecords(){
   const workouts=Object.keys(S.days).filter(k=>S.days[k].workout).length;
   const puzzles=Object.keys(S.days).filter(k=>S.days[k].pz).length;
   const nights=S.sleep.filter(x=>x.h>=8).length;
+  const cur=smokeCur();
   $('#records').innerHTML=
     `<div class="stat"><b>🔥 ${bestStreak()}</b><span>melhor sequência (dias)</span></div>`+
     `<div class="stat"><b>${workouts}</b><span>treinos concluídos</span></div>`+
     `<div class="stat"><b>${puzzles}</b><span>puzzles resolvidos</span></div>`+
-    `<div class="stat"><b>${nights}</b><span>noites com 8h+</span></div>`;
+    `<div class="stat"><b>${nights}</b><span>noites com 8h+</span></div>`+
+    `<div class="stat"><b>🚭 ${cur==null?'—':cur}</b><span>dias sem fumo (corrente)</span></div>`;
 }
 function renderStats(){renderHeat();renderWeek();renderWeights();renderRecords();}
 
@@ -905,7 +1027,7 @@ $('#dateline').textContent=today.toLocaleDateString('pt-PT',{weekday:'long',day:
 $('#hIn').value=S.profile.h;$('#wIn').value=S.profile.w;
 calcProfile();
 renderGreet();renderChecklist();renderRing();renderStreak();
-renderVerse();renderMission();renderSleep();renderExercises();renderWater();renderFact();renderGk();renderStats();
+renderVerse();renderMission();renderSleep();renderExercises();renderWater();renderFact();renderGk();renderSmoke();renderStats();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script>
 </body>
