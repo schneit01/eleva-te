@@ -1028,7 +1028,11 @@ $('#hIn').value=S.profile.h;$('#wIn').value=S.profile.w;
 calcProfile();
 renderGreet();renderChecklist();renderRing();renderStreak();
 renderVerse();renderMission();renderSleep();renderExercises();renderWater();renderFact();renderGk();renderSmoke();renderStats();
-if('serviceWorker' in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  const hadCtl=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl)location.reload()});
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
 </script>
 </body>
 </html>

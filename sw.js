@@ -1,4 +1,4 @@
-const CACHE = 'elevate-v6';
+const CACHE = 'elevate-v7';
 const ASSETS = ['.', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', e => {
