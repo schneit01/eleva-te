@@ -3,129 +3,174 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#12151f">
+<meta name="theme-color" content="#12151a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ElevaTe">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
-<title>ElevaTe — Melhoria Diária</title>
+<title>ElevaTe — Evolução Diária</title>
 <style>
 :root{
   color-scheme:dark;
-  --bg:#0d0f14; --card:#161922; --text:#e8eaf0; --muted:#8a92a6;
-  --accent:#d9a441; --accent2:#c98f3a; --good:#5fbf7f; --warn:#e0784f;
-  --line:#262b38; --grad:linear-gradient(135deg,#12151f,#1d2436 55%,#3a3050);
+  --bg:#0e1013; --card:#15181d; --card2:#1b1f26; --text:#e9eaec; --muted:#8d93a0;
+  --accent:#c9a15e; --good:#6fbf8b; --warn:#d9825f; --bad:#d96a6a;
+  --line:#242932; --line2:#313845;
 }
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--text);padding-bottom:calc(90px + env(safe-area-inset-bottom))}
-.wrap{max-width:860px;margin:0 auto;padding:0 16px}
-header{background:var(--grad);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 16px 60px;clip-path:ellipse(120% 100% at 50% 0)}
-header .wrap{display:flex;justify-content:space-between;align-items:center}
-h1{font-size:1.5rem}
-.sub{opacity:.85;font-size:.85rem;margin-top:4px}
-.streak{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:8px 14px;text-align:center;min-width:86px}
-.streak b{font-size:1.4rem;display:block}
-.streak span{font-size:.7rem}
-nav{position:sticky;top:0;z-index:10;background:var(--bg);padding:10px 0;margin-top:-34px}
-nav .scroll{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 8px;max-width:860px;margin:0 auto;scrollbar-width:none}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+
+/* header */
+header{background:#12151a;border-bottom:1px solid var(--line);padding:calc(14px + env(safe-area-inset-top)) 0 14px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:700;letter-spacing:.24em;font-size:.92rem;display:flex;align-items:center;gap:10px}
+.sub{color:var(--muted);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.hright{text-align:right}
+.streakchip{display:inline-flex;gap:6px;align-items:baseline;border:1px solid var(--line2);border-radius:999px;padding:5px 12px;font-size:.72rem;color:var(--muted);margin-top:6px;background:var(--card)}
+.streakchip b{color:var(--accent);font-size:.92rem}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(14,16,19,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;max-width:820px;margin:0 auto;padding:8px 18px;scrollbar-width:none}
 nav .scroll::-webkit-scrollbar{display:none}
-nav button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:20px;padding:9px 17px;font-size:.85rem;cursor:pointer;white-space:nowrap;transition:.15s;flex-shrink:0}
-nav button.on{background:var(--accent);color:#171a22;border-color:var(--accent)}
-.tab{display:none;animation:fade .25s}
+nav button{border:none;background:transparent;color:var(--muted);border-radius:8px;padding:8px 13px;font-size:.83rem;cursor:pointer;white-space:nowrap;transition:.15s}
+nav button:hover{color:var(--text)}
+nav button.on{background:var(--card2);color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
+
+/* tabs & cards */
+.tab{display:none;animation:fade .2s}
 .tab.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.card h2{font-size:1.05rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.card h3{font-size:.95rem;margin-bottom:8px}
-.muted{color:var(--muted);font-size:.82rem;line-height:1.5}
-.check{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;transition:.15s;background:var(--card)}
-.check:hover{border-color:var(--accent)}
-.check.done{background:#17231c;border-color:#2e4a38}
-.check .box{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+main{padding-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+.card h2{font-size:.68rem;text-transform:uppercase;letter-spacing:.17em;color:var(--muted);font-weight:600;margin-bottom:14px}
+.card h3{font-size:.95rem;margin:12px 0 8px}
+.muted{color:var(--muted);font-size:.82rem;line-height:1.55}
+
+/* hero verse */
+.hero{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:18px 20px;margin-bottom:14px;background:var(--card)}
+.hero .v{font-size:1.04rem;line-height:1.65;font-style:italic}
+.hero .r{color:var(--muted);font-size:.8rem;margin-top:8px;letter-spacing:.04em}
+
+/* checklist */
+.check{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;transition:.15s;background:var(--card)}
+.check:hover{border-color:var(--line2)}
+.check.done{border-color:rgba(111,191,139,.4);background:rgba(111,191,139,.07)}
+.check .box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#10131a}
 .check.done .box{background:var(--good);border-color:var(--good)}
 .check .t{font-size:.9rem}
-.check .d{font-size:.75rem;color:var(--muted)}
-.ringwrap{display:flex;gap:18px;align-items:center}
-.ring{position:relative;width:110px;height:110px;flex-shrink:0}
+.check .d{font-size:.74rem;color:var(--muted)}
+
+/* ring */
+.ringwrap{display:flex;gap:20px;align-items:center}
+.ring{position:relative;width:104px;height:104px;flex-shrink:0}
 .ring svg{transform:rotate(-90deg)}
-.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:1.3rem}
-.ring .num small{font-size:.6rem;color:var(--muted);font-weight:400}
-.hero-verse{background:var(--grad);color:#fff;border-radius:16px;padding:20px;margin-bottom:14px}
-.hero-verse .v{font-size:1.02rem;line-height:1.55;font-style:italic}
-.hero-verse .r{opacity:.85;font-size:.82rem;margin-top:8px}
-input,select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.9rem;background:var(--card);color:var(--text)}
-input[type=number]{width:90px}
-button.btn{background:var(--accent);color:#171a22;border:none;border-radius:10px;padding:10px 18px;font-size:.88rem;cursor:pointer}
-button.btn:hover{filter:brightness(1.1)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:1.25rem}
+.ring .num small{font-size:.6rem;color:var(--muted);font-weight:400;letter-spacing:.08em}
+#ringArc{transition:stroke-dashoffset .4s}
+
+/* forms & buttons */
+input{background:var(--card2);border:1px solid var(--line2);border-radius:9px;padding:9px 12px;font-size:.9rem;color:var(--text)}
+input[type=number]{width:96px}
+.btn{background:var(--accent);color:#14161a;border:none;border-radius:9px;padding:10px 18px;font-size:.85rem;font-weight:600;cursor:pointer;transition:.15s}
+.btn:hover{filter:brightness(1.08)}
+.btn.off{background:transparent;border:1px solid var(--line2);color:var(--text);font-weight:400}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* tables & tags */
 table{width:100%;border-collapse:collapse;font-size:.83rem}
-td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
-th{color:var(--muted);font-weight:600;font-size:.75rem;text-transform:uppercase}
-.tag{display:inline-block;border-radius:12px;padding:2px 10px;font-size:.7rem;font-weight:600}
-.tag.g{background:#1c2b22;color:#7fd6a0}.tag.o{background:#2e2416;color:#e6b566}.tag.b{background:#1b2436;color:#8fb4e8}
-.pill{border:1px solid var(--line);border-radius:20px;padding:7px 14px;font-size:.82rem;cursor:pointer;background:var(--card);color:var(--text)}
-.pill.on{background:var(--accent);color:#171a22;border-color:var(--accent)}
+td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em}
+.tag{display:inline-block;border-radius:6px;padding:2px 9px;font-size:.7rem;font-weight:600}
+.tag.g{background:rgba(111,191,139,.14);color:#8fd4a8}
+.tag.o{background:rgba(217,130,95,.14);color:#e5a184}
+.tag.b{background:rgba(122,158,214,.14);color:#9dbbe6}
+
+/* pills / daytabs */
+.pill{border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:8px;padding:7px 14px;font-size:.82rem;cursor:pointer;transition:.15s}
+.pill:hover{color:var(--text)}
+.pill.on{background:var(--card2);color:var(--text);border-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.daytabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+
+/* stats */
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;flex:1;min-width:130px}
+.stat b{font-size:1.05rem;display:block;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat span{font-size:.72rem;color:var(--muted)}
+
+/* heatmap */
+.heat{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;max-width:340px}
+.heatcell{aspect-ratio:1/1;border-radius:3px;background:#191d24}
+.heatlegend{display:flex;gap:5px;align-items:center;margin-top:12px;font-size:.68rem;color:var(--muted);letter-spacing:.06em}
+.heatlegend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* sleep bars */
 .bars{display:flex;gap:8px;align-items:flex-end;height:110px;padding-top:8px}
 .bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
-.bars .bar{width:70%;max-width:34px;background:var(--accent);border-radius:6px 6px 0 0;min-height:3px}
+.bars .bar{width:70%;max-width:32px;background:var(--accent);border-radius:5px 5px 0 0;min-height:3px}
 .bars .lbl{font-size:.62rem;color:var(--muted)}
-.glass{width:34px;height:44px;border:2px solid #4f7cac;border-radius:4px 4px 10px 10px;cursor:pointer;display:inline-block;margin:3px;position:relative;overflow:hidden}
-.glass.full::after{content:"";position:absolute;inset:0;background:#4f7cac;top:25%}
-.puzzle-in{flex:1;min-width:140px}
+
+/* water */
+.glass{width:32px;height:42px;border:2px solid #5b7fa6;border-radius:4px 4px 10px 10px;cursor:pointer;display:inline-block;margin:3px;position:relative;overflow:hidden}
+.glass.full::after{content:"";position:absolute;inset:0;background:#5b7fa6;top:25%}
+
+/* lists */
 ul.tips{list-style:none}
-ul.tips li{padding:8px 0 8px 24px;position:relative;font-size:.87rem;line-height:1.5;border-bottom:1px dashed var(--line)}
+ul.tips li{padding:9px 0 9px 20px;position:relative;font-size:.87rem;line-height:1.55;border-bottom:1px solid var(--line)}
 ul.tips li:last-child{border:none}
-ul.tips li::before{content:"✦";position:absolute;left:4px;color:var(--accent2)}
-.ex{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
-.ex.done{background:#17231c;border-color:#2e4a38}
-.ex .box{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+ul.tips li::before{content:"—";position:absolute;left:0;color:var(--accent);font-weight:700}
+
+/* exercises */
+.ex{border:1px solid var(--line);border-radius:10px;padding:13px 14px;margin-bottom:8px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:.15s}
+.ex:hover{border-color:var(--line2)}
+.ex.done{border-color:rgba(111,191,139,.4);background:rgba(111,191,139,.07)}
+.ex .box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#10131a}
 .ex.done .box{background:var(--good);border-color:var(--good)}
-.ex b{font-size:.9rem}.ex .info{font-size:.78rem;color:var(--muted);margin-top:2px}
-.daytabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.stat{background:#1a1d2b;border:1px solid #2c3350;border-radius:12px;padding:10px 14px;flex:1;min-width:130px}
-.stat b{font-size:1.05rem;display:block;color:#e6b566}
-.stat span{font-size:.72rem;color:var(--muted)}
-.heat{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;max-width:360px}
-.heatcell{aspect-ratio:1/1;border-radius:3px;background:#1a1e28}
-.heatlegend{display:flex;gap:5px;align-items:center;margin-top:10px;font-size:.7rem;color:var(--muted)}
-.heatlegend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.ex b{font-size:.9rem}
+.ex .info{font-size:.78rem;color:var(--muted);margin-top:3px;line-height:1.5}
+
+/* misc */
+.bignum{font-size:3.2rem;font-weight:800;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+.timer{font-variant-numeric:tabular-nums;font-size:2.6rem;font-weight:700;letter-spacing:.04em}
 #weightChart svg{width:100%;height:110px;display:block}
-#ringArc{transition:stroke-dashoffset .4s}
-.bignum{font-size:3.4rem;font-weight:800;color:var(--accent);line-height:1.1}
-button.btn.off{background:transparent;border:1px solid var(--line);color:var(--text)}
-footer{text-align:center;color:var(--muted);font-size:.75rem;padding:20px}
-@media(max-width:600px){header h1{font-size:1.2rem}.ringwrap{flex-direction:column;align-items:flex-start}}
+.puzzle-in{flex:1;min-width:140px}
+footer{text-align:center;color:var(--muted);font-size:.72rem;padding:24px 0;letter-spacing:.05em}
+@media(max-width:600px){.ringwrap{flex-direction:column;align-items:flex-start}.bignum{font-size:2.6rem}}
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap">
+  <div class="wrap hrow">
     <div>
-      <h1>🐺 ElevaTe</h1>
+      <div class="brand">
+        <svg viewBox="0 0 512 512" width="22" height="22" aria-hidden="true"><path d="M164 156 L142 48 L242 112 Z" fill="#aeb8cc"/><path d="M348 156 L370 48 L270 112 Z" fill="#aeb8cc"/><path d="M164 156 L256 100 L348 156 L326 304 L256 416 L186 304 Z" fill="#c6cede"/><path d="M204 216 L242 226 L220 250 Z" fill="#c9a15e"/><path d="M308 216 L270 226 L292 250 Z" fill="#c9a15e"/></svg>
+        ELEVATE
+      </div>
       <div class="sub" id="dateline">—</div>
     </div>
-    <div class="streak"><b id="streakNum">0</b><span>dias de sequência 🔥</span></div>
+    <div class="hright">
+      <div class="streakchip"><b id="streakNum">0</b> dias de sequência</div>
+    </div>
   </div>
 </header>
 
 <nav><div class="scroll" id="nav">
-  <button data-t="hoje" class="on">🏠 Hoje</button>
-  <button data-t="sono">😴 Sono</button>
-  <button data-t="calistenia">💪 Calistenia</button>
-  <button data-t="comida">🍽️ Alimentação</button>
-  <button data-t="biblia">📖 Bíblia</button>
-  <button data-t="estudos">🧠 Estudos</button>
-  <button data-t="stats">📈 Progresso</button>
-  <button data-t="fumo">🚭 Sem Fumo</button>
+  <button data-t="hoje" class="on">Hoje</button>
+  <button data-t="sono">Sono</button>
+  <button data-t="calistenia">Treino</button>
+  <button data-t="comida">Nutrição</button>
+  <button data-t="biblia">Bíblia</button>
+  <button data-t="estudos">Mente</button>
+  <button data-t="stats">Progresso</button>
+  <button data-t="fumo">Sem fumo</button>
 </div></nav>
 
-<div class="wrap">
+<main class="wrap">
 
+<!-- HOJE -->
 <section class="tab on" id="t-hoje">
-  <div class="hero-verse">
-    <div style="font-size:.72rem;opacity:.85;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Versículo de hoje</div>
+  <div class="hero">
     <div class="v" id="hojeVerse">—</div>
     <div class="r" id="hojeRef">—</div>
   </div>
@@ -133,88 +178,91 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;padding:20px}
   <div class="card">
     <div class="ringwrap">
       <div class="ring">
-        <svg width="110" height="110"><circle cx="55" cy="55" r="47" fill="none" stroke="#262b38" stroke-width="9"/><circle id="ringArc" cx="55" cy="55" r="47" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-dasharray="295" stroke-dashoffset="295"/><defs><linearGradient id="g"><stop offset="0" stop-color="#d9a441"/><stop offset="1" stop-color="#e0784f"/></linearGradient></defs></svg>
-        <div class="num"><span id="ringPct">0%</span><small>do dia</small></div>
+        <svg width="104" height="104"><circle cx="52" cy="52" r="44" fill="none" stroke="#242932" stroke-width="8"/><circle id="ringArc" cx="52" cy="52" r="44" fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="276"/><defs><linearGradient id="g"><stop offset="0" stop-color="#c9a15e"/><stop offset="1" stop-color="#e0b878"/></linearGradient></defs></svg>
+        <div class="num"><span id="ringPct">0%</span><small>DO DIA</small></div>
       </div>
       <div>
-        <h3 id="greetMsg">Bom dia! 💪</h3>
-        <p class="muted">Marca os teus hábitos de hoje. Completa 4 ou mais para manter a tua sequência acesa.</p>
+        <h3 id="greetMsg" style="margin-top:0">Bom dia.</h3>
+        <p class="muted">Marca os teus hábitos. Completa 4 ou mais para manteres a sequência acesa.</p>
       </div>
     </div>
   </div>
 
   <div class="card">
-    <h2>✅ Check-list do dia</h2>
+    <h2>Check-list do dia</h2>
     <div id="checklist"></div>
   </div>
 
   <div class="card">
-    <h2>🎯 Missão do dia</h2>
-    <p style="font-size:.95rem;line-height:1.6" id="missao">—</p>
+    <h2>Missão do dia</h2>
+    <p style="font-size:.98rem;line-height:1.65" id="missao">—</p>
   </div>
 </section>
 
+<!-- SONO -->
 <section class="tab" id="t-sono">
   <div class="card">
-    <h2>😴 Regista o teu sono</h2>
-    <p class="muted" style="margin-bottom:12px">Dormiste 8–10h? O crescimento e a memória consolidam-se enquanto dormes. É o teu superpoder grátis.</p>
+    <h2>Registo de sono</h2>
+    <p class="muted" style="margin-bottom:14px">O crescimento e a memória consolidam-se enquanto dormes. Meta: 8–10 horas.</p>
     <div class="row">
-      <div><div class="muted" style="margin-bottom:4px">Deitaste à hora</div><input type="time" id="bedT"></div>
+      <div><div class="muted" style="margin-bottom:4px">Deitaste-te</div><input type="time" id="bedT"></div>
       <div><div class="muted" style="margin-bottom:4px">Acordaste</div><input type="time" id="wakeT"></div>
       <button class="btn" onclick="saveSleep()">Guardar</button>
     </div>
     <div id="sleepResult" style="margin-top:14px"></div>
   </div>
   <div class="card">
-    <h2>📊 Últimos registos</h2>
+    <h2>Tendência</h2>
     <div class="bars" id="sleepBars"></div>
-    <p class="muted" id="sleepAvg" style="margin-top:10px"></p>
-    <p class="muted" style="margin-top:6px">Barra âmbar = sono suficiente (8h+). Vermelho = pouco sono.</p>
+    <p class="muted" id="sleepAvg" style="margin-top:12px"></p>
+    <p class="muted" style="margin-top:6px">Âmbar = 8h ou mais. Vermelho = pouco sono.</p>
   </div>
   <div class="card">
-    <h2>💤 Regras de ouro do sono</h2>
+    <h2>Regras de ouro</h2>
     <ul class="tips">
       <li>Horário fixo: deita-te e acorda à mesma hora, inclusive ao fim de semana.</li>
-      <li>Sem ecrãs 45 min antes de dormir — a luz azul engana o cérebro.</li>
+      <li>Sem ecrãs 45 minutos antes de dormir — a luz azul engana o cérebro.</li>
       <li>Quarto escuro e fresco (~18°C) para sono profundo.</li>
       <li>Cafeína só até ao meio-dia.</li>
-      <li>Se dormires pouco de um dia, não compenses com cochilos longos; compense com rotina.</li>
+      <li>Dormiste mal? Não compenses com cochilos longos — compense com rotina.</li>
     </ul>
   </div>
 </section>
 
+<!-- CALISTENIA -->
 <section class="tab" id="t-calistenia">
   <div class="card">
-    <h2>💪 Treino de calistenia</h2>
+    <h2>Nível</h2>
     <div class="daytabs" id="levelTabs">
-      <button class="pill on" data-l="iniciante">🌱 Iniciante</button>
-      <button class="pill" data-l="intermedio">🔥 Intermédio</button>
-      <button class="pill" data-l="avancado">🚀 Avançado</button>
+      <button class="pill on" data-l="iniciante">Iniciante</button>
+      <button class="pill" data-l="intermedio">Intermédio</button>
+      <button class="pill" data-l="avancado">Avançado</button>
     </div>
     <p class="muted" id="levelDesc"></p>
-    <div class="daytabs" id="dayTabs" style="margin-top:12px"></div>
+    <div class="daytabs" id="dayTabs" style="margin-top:14px"></div>
   </div>
   <div class="card">
-    <h2>📋 Sessão de hoje <span class="muted" id="exDate"></span></h2>
+    <h2>Sessão de hoje · <span id="exDate" style="text-transform:none;letter-spacing:0">—</span></h2>
     <div id="exList"></div>
-    <p class="muted" style="margin-top:8px">Regra de ouro: quando conseguires fazer todas as séries fáceis, aumenta 1–2 repetições na semana seguinte. É assim que o corpo cresce.</p>
+    <p class="muted" style="margin-top:10px">Regra de ouro: quando todas as séries ficarem fáceis, aumenta 1–2 repetições na semana seguinte. É assim que o corpo cresce.</p>
   </div>
   <div class="card">
-    <h2>🧭 Como progredir</h2>
+    <h2>Como progredir</h2>
     <ul class="tips">
-      <li><b>Sem material nenhum:</b> flexões → flexões diamante → flexões declinadas; agachamentos → afundos → pistol squats.</li>
-      <li><b>Uma barra e um paralelas</b> (ou mesa): dominadas e dips são os teus melhores amigos.</li>
-      <li>Treina 3–4x por semana, deixando 1 dia de descanso entre sessões pesadas.</li>
-      <li>Aquece 5 min: circulares de braços, agachamentos leves, prancha curta.</li>
-      <li>Dor muscular normal; dor aguda nas articulações = descansa e ajusta.</li>
+      <li><b>Sem material:</b> flexões → flexões diamante → flexões declinadas; agachamentos → afundos → pistol squats.</li>
+      <li><b>Barra e paralelas</b> (ou mesa): dominadas e dips são as tuas melhores ferramentas.</li>
+      <li>Treina 3–4x por semana, com 1 dia de descanso entre sessões pesadas.</li>
+      <li>Aquece 5 minutos: circulares de braços, agachamentos leves, prancha curta.</li>
+      <li>Dor muscular é normal; dor aguda na articulação = descansa e ajusta.</li>
     </ul>
   </div>
 </section>
 
+<!-- NUTRIÇÃO -->
 <section class="tab" id="t-comida">
   <div class="card">
-    <h2>📏 O teu perfil</h2>
-    <p class="muted" style="margin-bottom:12px">Os teus números, as tuas metas. Altera se o peso mudar — as metas recalculam-se sozinhas.</p>
+    <h2>O teu perfil</h2>
+    <p class="muted" style="margin-bottom:14px">Altera se o peso mudar — as metas recalculam-se sozinhas.</p>
     <div class="row">
       <div><div class="muted" style="margin-bottom:4px">Altura (cm)</div><input type="number" id="hIn" min="120" max="220"></div>
       <div><div class="muted" style="margin-bottom:4px">Peso (kg)</div><input type="number" id="wIn" min="30" max="150"></div>
@@ -224,9 +272,8 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;padding:20px}
   </div>
 
   <div class="card">
-    <h2>🍽️ Comer para crescer</h2>
-    <p class="muted" style="margin-bottom:12px">Para ganhares altura precisas de <b>combustível + proteína + sono</b>. O corpo em crescimento precisa de mais calorias do que um adulto normal — come sempre até estares saciado, nunca com fome.</p>
-    <h3>Prato ideal (repete em todas as refeições principais)</h3>
+    <h2>Comer para crescer</h2>
+    <p class="muted" style="margin-bottom:12px">Para ganhares altura precisas de <b>combustível + proteína + sono</b>. O corpo em crescimento precisa de mais calorias do que um adulto normal — come até ficar saciado, nunca com fome.</p>
     <table>
       <tr><th>Metade do prato</th><th>1/4 — proteína</th><th>1/4 — hidratos + gordura boa</th></tr>
       <tr><td class="muted">Fruta ou legume</td><td class="muted">Ovos, frango, peixe, carne, feijão, lentilhas</td><td class="muted">Arroz, batata, massa, pão, aveia + azeite/amendoim</td></tr>
@@ -234,7 +281,7 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;padding:20px}
   </div>
 
   <div class="card">
-    <h2>🥛 Nutrientes-chave para a altura</h2>
+    <h2>Nutrientes-chave para a altura</h2>
     <table>
       <tr><th>Nutriente</th><th>Para quê</th><th>Onde encontrar</th></tr>
       <tr><td><span class="tag b">Cálcio</span></td><td>Ossos longos mais fortes</td><td>Leite, iogurte, queijos, sardinha, couve</td></tr>
@@ -246,7 +293,7 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;padding:20px}
   </div>
 
   <div class="card">
-    <h2>🗓️ Exemplo de dia de crescimento</h2>
+    <h2>Exemplo de dia de crescimento</h2>
     <ul class="tips">
       <li><b>Pequeno-almoço:</b> aveia com leite + banana + amendoim, ou 2–3 ovos com pão.</li>
       <li><b>Lanche:</b> iogurte + fruta, ou ovo cozido.</li>
@@ -258,30 +305,30 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;padding:20px}
   </div>
 
   <div class="card">
-    <h2>💧 Água de hoje <span id="waterCount" class="muted"></span></h2>
+    <h2>Água de hoje · <span id="waterCount" style="text-transform:none;letter-spacing:0">—</span></h2>
     <div id="glasses"></div>
-    <p class="muted" style="margin-top:8px">Toca nos copos. Meta: 6–8 por dia. Músculos e ossos são maioritariamente água.</p>
+    <p class="muted" style="margin-top:10px">Meta: 6–8 copos. Músculos e ossos são maioritariamente água.</p>
   </div>
 </section>
 
+<!-- BÍBLIA -->
 <section class="tab" id="t-biblia">
-  <div class="hero-verse">
-    <div style="font-size:.72rem;opacity:.85;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Palavra de hoje</div>
-    <div class="v" id="bibliaVerse" style="font-size:1.15rem">—</div>
+  <div class="hero">
+    <div class="v" id="bibliaVerse" style="font-size:1.12rem">—</div>
     <div class="r" id="bibliaRef">—</div>
   </div>
   <div class="card">
-    <h2>🤔 Reflexão</h2>
+    <h2>Reflexão</h2>
     <p id="reflexao" style="font-size:.95rem;line-height:1.65">—</p>
   </div>
   <div class="card">
     <div class="row">
-      <button class="btn" onclick="shuffleVerse()">🔀 Outro versículo</button>
+      <button class="btn" onclick="shuffleVerse()">Outro versículo</button>
       <span class="muted">Guarda este verso no coração e relembra-te dele amanhã.</span>
     </div>
   </div>
   <div class="card">
-    <h2>📚 Planos de leitura sugeridos</h2>
+    <h2>Planos de leitura sugeridos</h2>
     <ul class="tips">
       <li><b>Semanas 1–4:</b> Provérbios (sabedoria diária) + Salmos (oração e força).</li>
       <li><b>Semanas 5–8:</b> Evangelho de Marcos (a vida de Jesus) + Filipenses.</li>
@@ -291,9 +338,45 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;padding:20px}
   </div>
 </section>
 
+<!-- MENTE -->
 <section class="tab" id="t-estudos">
   <div class="card">
-    <h2>🧩 Puzzle lógico de hoje</h2>
+    <h2>Conselho do dia</h2>
+    <p id="conselho" style="font-size:1rem;line-height:1.7">—</p>
+    <div class="row" style="margin-top:14px"><button class="btn off" onclick="shuffleConselho()">Outro conselho</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Ideia para hoje</h2>
+    <p id="ideia" style="font-size:1rem;line-height:1.7">—</p>
+    <div class="row" style="margin-top:14px"><button class="btn off" onclick="shuffleIdeia()">Outra ideia</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Livro do dia</h2>
+    <div id="livroCard"></div>
+    <div class="row" style="margin-top:14px"><button class="btn off" onclick="shuffleLivro()">Outro livro</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Biblioteca — o que ler na vida</h2>
+    <div id="biblioteca"></div>
+  </div>
+
+  <div class="card">
+    <h2>Timer de foco</h2>
+    <div class="row" style="justify-content:space-between;gap:16px">
+      <div class="timer" id="timerDisp">25:00</div>
+      <div class="row">
+        <button class="btn" id="timerGo" onclick="timerToggle()">Iniciar</button>
+        <button class="btn off" onclick="timerReset()">Repor</button>
+      </div>
+    </div>
+    <p class="muted" id="timerMsg" style="margin-top:10px">25 minutos de trabalho profundo + 5 de descanso (Pomodoro). Telemóvel longe.</p>
+  </div>
+
+  <div class="card">
+    <h2>Puzzle lógico</h2>
     <p id="puzzleQ" style="font-size:.95rem;line-height:1.6;margin-bottom:12px">—</p>
     <div class="row">
       <input class="puzzle-in" id="puzzleA" placeholder="A tua resposta…">
@@ -301,59 +384,62 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;padding:20px}
     </div>
     <div id="puzzleMsg" style="margin-top:10px;font-size:.9rem"></div>
   </div>
+
   <div class="card">
-    <h2>🗣️ Desafio de comunicação de hoje</h2>
+    <h2>Comunicação</h2>
     <p id="comChallenge" style="font-size:.95rem;line-height:1.6">—</p>
     <p class="muted" style="margin-top:10px">Comunicação melhora com repetição diária, não com perfeição. Falha e tenta amanhã.</p>
   </div>
+
   <div class="card">
-    <h2>❓ Cultura geral — pergunta do dia</h2>
+    <h2>Cultura geral</h2>
     <p id="gkQ" style="font-size:.95rem;line-height:1.6;margin-bottom:12px">—</p>
     <div class="row">
       <button class="btn" onclick="revealGk()">Revelar resposta</button>
       <span class="muted">Responde na tua cabeça antes de tocar.</span>
     </div>
-    <p id="gkA" style="display:none;margin-top:12px;font-size:.92rem;line-height:1.6;background:#1a1d2b;border:1px solid #2c3350;border-radius:12px;padding:12px">—</p>
+    <p id="gkA" style="display:none;margin-top:12px;font-size:.92rem;line-height:1.6;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px">—</p>
   </div>
+
   <div class="card">
-    <h2>🌍 Curiosidade do dia</h2>
+    <h2>Curiosidade</h2>
     <p id="factOfDay" style="font-size:.95rem;line-height:1.6">—</p>
-    <div class="row" style="margin-top:12px">
-      <button class="btn" onclick="shuffleFact()">🔀 Outra curiosidade</button>
-      <span class="muted">Um facto conta-se melhor quando o partilhas com alguém hoje.</span>
-    </div>
+    <div class="row" style="margin-top:14px"><button class="btn off" onclick="shuffleFact()">Outra curiosidade</button></div>
   </div>
+
   <div class="card">
-    <h2>🧠 Dica de inteligência do dia</h2>
+    <h2>Dica de inteligência</h2>
     <p id="iqTip" style="font-size:.95rem;line-height:1.6">—</p>
   </div>
+
   <div class="card">
-    <h2>📚 Hábitos que constroem a mente</h2>
+    <h2>Hábitos que constroem a mente</h2>
     <ul class="tips">
-      <li><b>Lê 20 minutos por dia</b> — qualquer coisa que gostes. Vocabulário e foco crescem juntos.</li>
+      <li><b>Lê 20 minutos por dia</b> — vocabulário e foco crescem juntos.</li>
       <li><b>Escreve 1 parágrafo/dia</b> sobre o que aprendeste. Escrever é pensar ordenado.</li>
-      <li><b>Ensina a alguém</b> o que aprendeste — é a melhor forma de saber se entendeste.</li>
+      <li><b>Ensina a alguém</b> o que aprendeste — é a melhor prova de domínio.</li>
       <li><b>Aprende 1 palavra nova</b> e usa-a na conversa do dia.</li>
-      <li><b>Matemática mental 5 min</b>: somas, percentagens e padrões todos os dias.</li>
-      <li><b>Dormir 8–9h</b> é quando o cérebro guarda tudo o que aprendeste. Sono = estudos.</li>
-      <li><b>Repetição espaçada:</b> revê anotações 1 dia depois, 3 dias depois, 1 semana depois.</li>
+      <li><b>Matemática mental 5 min</b>: somas, percentagens e padrões.</li>
+      <li><b>Dormir 8–9h</b> é quando o cérebro guarda tudo. Sono = estudos.</li>
+      <li><b>Repetição espaçada:</b> revê anotações 1 dia, 3 dias e 1 semana depois.</li>
     </ul>
   </div>
 </section>
 
+<!-- PROGRESSO -->
 <section class="tab" id="t-stats">
   <div class="card">
-    <h2>🗓️ Mapa de hábitos — 90 dias</h2>
-    <p class="muted" style="margin-bottom:12px">Cada quadrado é um dia. Mais âmbar = mais hábitos completos. Toca/(passa o rato) para ver o detalhe.</p>
+    <h2>Mapa de hábitos — 90 dias</h2>
+    <p class="muted" style="margin-bottom:14px">Cada quadrado é um dia. Mais claro = mais hábitos completos. Passa o rato (ou toca) para ver o detalhe.</p>
     <div class="heat" id="heat"></div>
-    <div class="heatlegend">menos <i style="background:#1a1e28"></i><i style="background:#3d3320"></i><i style="background:#6b5426"></i><i style="background:#99762f"></i><i style="background:#c4913a"></i><i style="background:#e8b054"></i><i style="background:#f7cf7a"></i> mais</div>
+    <div class="heatlegend">menos <i style="background:#191d24"></i><i style="background:#3d3320"></i><i style="background:#6b5426"></i><i style="background:#99762f"></i><i style="background:#b08a45"></i><i style="background:#c9a15e"></i><i style="background:#e0b878"></i> mais</div>
   </div>
   <div class="card">
-    <h2>📅 Últimos 7 dias</h2>
+    <h2>Últimos 7 dias</h2>
     <div class="row" id="weekStats"></div>
   </div>
   <div class="card">
-    <h2>⚖️ Peso — tendência de crescimento</h2>
+    <h2>Peso — tendência de crescimento</h2>
     <div class="row">
       <input type="number" id="wLogIn" step="0.1" min="30" max="150" placeholder="kg de hoje">
       <button class="btn" onclick="saveWeight()">Registar</button>
@@ -361,20 +447,29 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;padding:20px}
     <div id="weightChart" style="margin-top:12px"></div>
   </div>
   <div class="card">
-    <h2>🏆 Recordes</h2>
+    <h2>Recordes</h2>
     <div class="row" id="records"></div>
+  </div>
+  <div class="card">
+    <h2>Dados</h2>
+    <div class="row">
+      <button class="btn" onclick="exportData()">Exportar</button>
+      <label class="btn off" style="cursor:pointer">Importar<input type="file" id="impFile" accept=".json,application/json" style="display:none" onchange="importData(this)"></label>
+    </div>
+    <p class="muted" style="margin-top:10px">Exporta de um dispositivo e importa noutro — o histórico segue contigo.</p>
   </div>
 </section>
 
+<!-- SEM FUMO -->
 <section class="tab" id="t-fumo">
   <div class="card">
-    <h2>🚭 Contagem de dias sem fumo</h2>
+    <h2>Contagem de dias sem fumo</h2>
     <div style="text-align:center;padding:10px 0 6px">
       <div class="bignum" id="smokeCur">—</div>
       <div class="muted" id="smokeCurLbl">dias sem fumar</div>
       <div class="row" style="justify-content:center;margin-top:18px">
-        <button class="btn off" id="smokeNo" onclick="markSmoke(0)">✓ Marcar: dia sem fumo</button>
-        <button class="btn off" id="smokeYes" onclick="markSmoke(1)">💨 Marquei: fumei hoje</button>
+        <button class="btn off" id="smokeNo" onclick="markSmoke(0)">Marcar: dia sem fumo</button>
+        <button class="btn off" id="smokeYes" onclick="markSmoke(1)">Marcar: fumei hoje</button>
       </div>
     </div>
   </div>
@@ -387,7 +482,7 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;padding:20px}
     </div>
   </div>
   <div class="card">
-    <h2>⚙️ Configuração</h2>
+    <h2>Configuração</h2>
     <div class="row">
       <div><div class="muted" style="margin-bottom:4px">Começou a deixar de fumar em</div><input type="date" id="smokeStart"></div>
       <div><div class="muted" style="margin-bottom:4px">€/dia que gastava (opcional)</div><input type="number" id="smokePPD" step="0.1" min="0" placeholder="ex.: 4"></div>
@@ -396,18 +491,19 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;padding:20px}
     <p class="muted" style="margin-top:10px">A data de início é o ponto de partida da contagem. O valor em €/dia calcula quanto já poupou.</p>
   </div>
   <div class="card">
-    <h2>📅 Marcar um dia passado</h2>
+    <h2>Marcar um dia passado</h2>
     <div class="row">
       <input type="date" id="smokeDate">
-      <button class="btn off" onclick="markSmokeOn(dateVal(),1)">💨 Fumei</button>
-      <button class="btn off" onclick="markSmokeOn(dateVal(),0)">✓ Sem fumo</button>
+      <button class="btn off" onclick="markSmokeOn(dateVal(),1)">Fumei</button>
+      <button class="btn off" onclick="markSmokeOn(dateVal(),0)">Sem fumo</button>
     </div>
-    <p class="muted" style="margin-top:10px">Para registar dias que ficaram por marcar. Marcar "sem fumo" hoje também acende o hábito 🚭 na check-list do dia.</p>
+    <p class="muted" style="margin-top:10px">Para registar dias que ficaram por marcar. Marcar "sem fumo" hoje também acende o hábito na check-list.</p>
   </div>
 </section>
 
-<footer>ElevaTe · melhora 1% todos os dias · os teus dados ficam guardados neste dispositivo</footer>
-</div>
+</main>
+
+<footer>ELEVATE · evolução diária · os teus dados ficam no teu dispositivo</footer>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -419,7 +515,7 @@ S.profile=S.profile||{h:175,w:60};
 S.weights=S.weights||[];S.exDay=S.exDay||{};
 S.smokeDays=S.smokeDays||{};S.smoke=S.smoke||{};
 function save(){try{localStorage.setItem('elevate',JSON.stringify(S))}catch(e){}}
-const today=new Date();const TK=dkey(today);const D=S.days[TK]=S.days[TK]||{};
+const today=new Date();const TK=dkey(today);let D=S.days[TK]=S.days[TK]||{};
 
 $('#nav').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -429,6 +525,7 @@ $('#nav').addEventListener('click',e=>{
   if(b.dataset.t==='fumo')renderSmoke();
 });
 
+/* ---------- BÍBLIA ---------- */
 const versiculos=[
 ["Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento.","Provérbios 3:5-6"],
 ["Porque eu sei os planos que tenho para vocês, planos de bem-estar e não de mal, para dar-vos um futuro e uma esperança.","Jeremias 29:11"],
@@ -487,11 +584,11 @@ const versiculos=[
 ["Sobre tudo o mais, vestiu-vos de amor, que é o vínculo da perfeição.","Colossenses 3:14"],
 ["O justo viverá pela fé.","Romanos 1:17"],
 ["De manhã ouves o meu clamor, Senhor; de manhã te apresento a minha oração.","Salmo 5:3"],
-["Escondei a vostra vida com Cristo em Deus — nada vos tocará por fora.","Colossenses 3:3"],
-["Sem mim não podeis dar fruto; quem permanece em mim dou um fruto muito mais.","João 15:5"],
+["Escondei a vossa vida com Cristo em Deus — nada vos tocará por fora.","Colossenses 3:3"],
+["Sem mim não podeis dar fruto; quem permanece em mim dá fruto muito mais.","João 15:5"],
 ["Nenhuma arma forjada contra ti prevalecerá; toda língua que te acusar, condenarás.","Isaías 54:17"],
-["Duas coisas te peço: não me negues a palavra antes de eu morrer — guarda-a dentro de mim.","Salmo 17:15 (paráfrase)"],
-["Que os meus olhos vejam o bem do Teu servo, e o meu coração se encha de alegria.","Salmo 21:2 (paráfrase)"]
+["Que os meus olhos vejam o bem do Teu servo, e o meu coração se encha de alegria.","Salmo 21:2"],
+["Ensina-nos a contar os nossos dias, para que traga ao coração sabedoria.","Salmo 90:12"]
 ];
 const reflexoes=[
 "Escreve numa frase o que este verso diz a ti <i>hoje</i>, não em geral. Depois escolhe um passo pequeno para o cumprires.",
@@ -499,6 +596,98 @@ const reflexoes=[
 "Pensa em alguém que precisa disto. Quem é? Conta-lhe ou reza por essa pessoa hoje.",
 "Se o dia correr mal, este verso é a âncora. Decide agora o que vais repetir quando a pressão chegar.",
 "Liga este verso a uma meta tua: sono, treino, estudos ou família. Que ligação faz?"
+];
+
+/* ---------- MENTE ---------- */
+const conselhos=[
+"Chega 10 minutos mais cedo a tudo. Pontualidade é uma forma silenciosa de respeito.",
+"Aperta a mão de firme, olha nos olhos e usa o nome da pessoa. Três segundos que valem por minutos de conversa.",
+"Cumpre o que dizes. A tua palavra é o teu currículo — cada promessa pequena cumprida constrói confiança.",
+"Escuta para perceber, não para responder. Na próxima conversa, conta quantas vezes interrompeste.",
+"Elogia em público; corrige em privado.",
+"Quando não souberes algo, diz \"não sei — mas vou descobrir\". Confissão rápida, respeito garantido.",
+"Discorda sem discutir: \"entendo o teu ponto; eu penso assim porque…\".",
+"Trata o empregado de mesa e o chefe exactamente da mesma maneira. Carácter é o que fazes quando ninguém vê.",
+"Regra dos 2 minutos: se uma tarefa demora menos de 2 minutos, faz-na já.",
+"Arruma a cama ao acordar. Primeira tarefa do dia cumprida — e o hábito puxa o próximo.",
+"Termina o banho com 30–60 segundos de água fria. A disciplina começa onde é confortável.",
+"Levanta-te 20 minutos mais cedo e usa esse tempo para ti — não para o telemóvel.",
+"Antes de tocar no telemóvel de manhã: um copo de água e cinco minutos de janela. O dia começa ao teu comando.",
+"Fala devagar e baixa o tom de voz. Quem não se apressa soa a quem manda.",
+"Um dia difícil fica menor quando escrito: anota o que sentes e o primeiro passo.",
+"Pergunta \"como posso ajudar?\" em vez de \"precisas de ajuda?\".",
+"Aprende a dizer não sem mil desculpas. Um \"não\" honesto vale mais do que dez \"sim\" forçados.",
+"Treina apresentar: fala 2 minutos sobre algo que amas, em voz alta, sozinho. Grava-te e revê.",
+"Não reclames do que podes mudar — muda. Aceita o que não podes — e transforma a reacção.",
+"Anda direito: ombros atrás, queixo paralelo, passos decididos. O corpo puxa a mente.",
+"Veste-te bem mesmo em casa. Padrão alto atrai padrão alto.",
+"Guarda o telemóvel na mochila quando conversas com alguém. Presença é o novo luxo.",
+"Pede conselhos a quem admiras e aplica um só. Um conselho aplicado vale mais do que dez guardados.",
+"Envia uma mensagem por semana a alguém que te ensinou algo. Gratidão é memória aplicada.",
+"Lê o contrato antes de assinar — qualquer um: trabalho, jogo, acordo.",
+"Trata o teu dinheiro como o teu tempo: dá-lhe plano. Anota o que gastas durante uma semana.",
+"Quando entrares numa divisão, cumprimenta. Presença é visível.",
+"Errou? Corrige em 24 horas e segue em frente. Culpa longa é ego disfarçado.",
+"Aquece quem chega atrás de ti: o mais novo, o tímido, o que ninguém olhou.",
+"Estuda a arte de acabar: começa menos projects e termina-os. Terminar é superpoder.",
+"Evita a mentira pequena. A memória de a defender gasta mais do que a mentira poupa.",
+"Caminhada sem fones, 20 minutos. As melhores ideias vêm quando o corpo anda e a cabeça descansa.",
+"Dez flexões antes do duche. Despertar é decidir.",
+"Antes de discutir, pergunta-te: \"o que é que eu quero realmente daqui?\".",
+"Sê o tipo de pessoa a quem os outros querem apresentar. Sê essa resposta.",
+"Domina uma habilidade prática este mês: primeiros socorros, cozinha, mudar um pneu, costura.",
+"Aceita convites vezes sim. A vida acontece também fora da zona de conforto.",
+"Termina as conversas telefónicas com uma frase clara, não com um desvanecer.",
+"Mede o teu progresso, não o dos outros. Comparação é roubo de foco.",
+"Antes de dormir, 3 linhas: o que correu bem, o que aprendi, o primeiro passo de amanhã."
+];
+const ideias=[
+"Caminha 30 minutos sem telemóvel — só tu e a tua cabeça.",
+"Procura uma aula de boxe perto de ti e marca a primeira sessão. Boxear é aprender a apanhar e continuar.",
+"Corre ou caminha rápido 20 minutos ao ar livre.",
+"Lê 10 páginas do livro que está na tua estante.",
+"Escreve uma página no teu diário — sem editar, sem julgar.",
+"Medita 5 minutos: senta-te, fecha os olhos e conta a respiração.",
+"Liga para alguém da família só para ouvir a voz.",
+"Nada 20 minutos — o exercício completo que existe.",
+"Alonga o corpo 10 minutos: pescoço, ombros, ancas, pernas.",
+"Cozinha uma refeição completa do zero, para ti ou para alguém.",
+"Ducha fria: 60 segundos no fim. Disciplina instantânea.",
+"Estuda 25 minutos com timer (um Pomodoro) e descansa 5.",
+"Sai para fotografar 10 coisas interessantes no teu bairro.",
+"Aprende 5 frases novas numa língua — no caderno ou numa aplicação.",
+"Arruma uma gaveta ou um canto que está uma bagunça há meses.",
+"Faz 20 flexões em 3 séries — onde quer que estejas.",
+"Escreve 3 objectivos para a próxima semana e escolhe o primeiro passo de cada.",
+"Visita um lugar da tua cidade que nunca visitaste: museu, parque, mercado.",
+"Respira 4-7-8: 4 a inspirar, 7 a segurar, 8 a soltar. Quatro ciclos acalmam qualquer tempestade.",
+"Oferece ajuda a alguém sem que te tenham pedido.",
+"Sobe escadas em vez de elevador durante um dia inteiro.",
+"Escreve uma mensagem longa a alguém que admiras — e envia.",
+"Planeia a semana: treinos, estudos, família. Dez minutos, num papel.",
+"Faz um dia sem redes sociais e descobre o tédio criativo.",
+"Pratica uma apresentação de 3 minutos em frente ao espelho.",
+"Experimenta um desporto de equilíbrio: bicicleta, skate, natação. 30 minutos.",
+"Diz em voz alta uma coisa pela qual agradecias hoje.",
+"Escolhe algo que usas todos os dias e descobre como funciona: wifi, electricidade, motor.",
+"Dorme 30 minutos mais cedo hoje. A noite também é treino.",
+"Faz 10 minutos de alongamento antes de deitar — o corpo de amanhã agradece."
+];
+const livros=[
+["Hábitos Atómicos","James Clear","Como construir bons hábitos em passos pequenos — e os maus sem força de vontade.","Lê o capítulo 1 e escolhe um hábito de 2 minutos para amanhã."],
+["O Obstáculo é o Caminho","Ryan Holiday","Estoicismo prático: transforma cada problema no caminho.","Lê a introdução e anota um obstáculo atual com resposta estoica."],
+["Meditações","Marco Aurélio","O diário do imperador-filósofo: dever, calma e carácter.","Um capítulo curto por noite, antes de dormir."],
+["Como Fazer Amigos","Dale Carnegie","A base de toda a comunicação e influência.","Na próxima conversa, fala do interesse do outro antes do teu."],
+["Rápido e Devagar","Daniel Kahneman","Como o teu cérebro decide — e onde se engana.","Capítulo 1: os dois sistemas. Observa-te a decidir hoje."],
+["Sapiens","Yuval Noah Harari","A história da humanidade contada em 500 páginas.","A primeira parte: o Homo sapiens entre os animais."],
+["Essencialismo","Greg McKeown","Fazer menos, mas melhor. A arte de dizer não.","Lista as tuas 10 prioridades e risca 5 delas."],
+["Ikigai","García & Miralles","A razão para acordar: a interseção entre paixão, missão e ofício.","Desenha o teu ikigai de hoje, num papel."],
+["Os 7 Hábitos","Stephen Covey","Carácter antes da reputação — os princípios que regem uma vida eficaz.","Hábito 1: sê proativo. Aplica-o amanhã de manhã."],
+["O Alquimista","Paulo Coelho","Parábola simples sobre seguir o teu destino. Leitura leve.","Uma hora por dia — acaba em dois dias."],
+["Dom Casmurro","Machado de Assis","O grande romance português: ciúme, memória e verdade.","Capítulo 1 — e pergunta-te: será que a Capitu traiu?"],
+["Homem em Busca de Sentido","Viktor Frankl","Sobrevivência nos campos: quem tem um porquê aguenta qualquer como.","A primeira parte é curta e pesada. Vale cada página."],
+["As 48 Leis do Poder","Robert Greene","A política humana sem ilusões — lê-se uma lei por dia.","Escolhe a lei 1 e observa-a numa pessoa esta semana."],
+["Pai Rico, Pai Pobre","Robert Kiyosaki","Mentalidade sobre dinheiro, aprendida cedo.","Capítulo 1: os ricos compram activos. Olha para as tuas coisas."]
 ];
 const puzzles=[
 {q:"Qual é o próximo número? 2, 4, 8, 16, __",a:["32"]},
@@ -516,7 +705,7 @@ const puzzles=[
 {q:"Quantas vezes se pode subtrair o número 5 ao número 25?",a:["1","uma","uma vez"]},
 {q:"Qual é o próximo número? 100, 96, 88, 72, __",a:["40"]},
 {q:"Metade da metade de 200 é igual a quanto?",a:["50","cinquenta"]},
-{q:"Um comboio eléctrico corre a 100 km/h para o norte e o vento sopra para o sul. Para que lado pende a bandeira do comboio?",a:["nenhum","nenhuma","ninguem","ninguém"," nenhuma","pende para tras","para trás","atrás","trás","ningum"]},
+{q:"Um comboio eléctrico corre a 100 km/h para o norte e o vento sopra para o sul. Para que lado pende a bandeira do comboio?",a:["nenhum","nenhuma","pende para tras","para tras","atrás","trás","ninguem","ninguém"]},
 {q:"Qual pesa mais: 1 quilo de algodão ou 1 quilo de ferro?",a:["igual","pesam igual","o mesmo","mesmo"]},
 {q:"Soma todos os números de 1 a 100. Qual é o resultado?",a:["5050"]},
 {q:"Qual é o próximo número? 2, 6, 18, 54, __",a:["162"]},
@@ -524,7 +713,7 @@ const puzzles=[
 {q:"Três amigos dividem 20 balas em partes iguais. Quantas sobram?",a:["2","duas"]},
 {q:"Rápido: 1000 + 40 + 1000 + 30 + 1000 + 20 + 1000 + 10 = ?",a:["4100"]},
 {q:"Qual é o próximo número? 81, 27, 9, 3, __",a:["1","um","uma"]},
-{q:"Está uma galinha no cimo de um telhado e bota 3 ovos. Se o telhado tem 45 graus, para que lado rola o primeiro ovo?",a:["nenhum","nenhuma","ninguem","ninguém","fica"]},
+{q:"Está uma galinha no cimo de um telhado e bota 3 ovos. Se o telhado tem 45 graus, para que lado rola o primeiro ovo?",a:["nenhum","nenhuma","fica","ninguem","ninguém"]},
 {q:"Qual é o próximo número? 1, 3, 6, 10, 15, __",a:["21"]},
 {q:"Um lápis e uma borracha custam 1,20€. A borracha custa 1,00€ menos que o lápis. Quanto custa a borracha?",a:["0,10","0.10","10 cêntimos","10 centimos","10"]},
 {q:"Quantos dias tem um ano bissexto?",a:["366"]},
@@ -537,21 +726,21 @@ const comChallenges=[
 "Pratica escuta total: na próxima conversa, guarda o telemóvel, olha nos olhos e só depois responde.",
 "Explica um conceito difícil (da escola, da fé, de um jogo) numa explicação de 3 frases, como se o ouvinte tivesse 10 anos.",
 "Inicia tu uma conversa com alguém que não conheces bem. Só precisas de uma pergunta aberta.",
-"Conta uma história engraçada do teu passado em 90 segundos. Tem início, meio e fim.",
+"Conta uma história engraçada do teu passado em 90 segundos. Com início, meio e fim.",
 "Faz uma pergunta \"porquê\" a algo que assumiste hoje. Discute sem vencer — só perceber.",
 "Apresenta a primeira frase de uma apresentação em voz alta, com energia, 3 vezes seguidas.",
 "Responde a uma crítica sem te defenderes: agradece e pergunta \"podes dar-me um exemplo?\"."
 ];
 const iqTips=[
-"<b>Lê 20 minutos hoje.</b> Ficção ou não — o hábito constrói vocabulário, foco e empatia. 20 min/dia ≈ 20 horas/ano de leitura.",
-"<b>Escreve 1 parágrafo</b> sobre o que aprendeste esta semana. Escrever organiza o pensamento; quem escreve lembra-se 3x mais.",
-"<b>Ensina hoje</b> algo que sabes a alguém (irmão, primo, amigo). Se travares, é sinal do que ainda não dominas — volta lá.",
+"<b>Lê 20 minutos hoje.</b> O hábito constrói vocabulário, foco e empatia. 20 min/dia ≈ 20 horas/ano de leitura.",
+"<b>Escreve 1 parágrafo</b> sobre o que aprendeste esta semana. Quem escreve lembra-se 3x mais.",
+"<b>Ensina hoje</b> algo que sabes a alguém. Se travares, é sinal do que ainda não dominas — volta lá.",
 "<b>Repetição espaçada:</b> revisita uma anotação antiga de 1 semana. O cérebro guarda o que volta a encontrar.",
-"<b>Matemática mental 5 min:</b> multiplica por 7 na cabeça, calcula 15% de vários valores. Agilidade numérica = confiança.",
-"<b>Dorme 8–9h hoje.</b> É durante o sono profundo que o cérebro transfere o que aprendeste para memória longa. Dormir é estudar.",
-"<b>Aprende 1 palavra nova</b> e usa-a antes de hoje acabar. Vocabulário é ferramenta de pensamento, não enfeite.",
-"<b>Fazer perguntas é inteligência:</b> hoje faz 3 perguntas \"porquê\" antes de aceitar uma explicação.",
-"<b>Joga xadrez ou um puzzle</b> 10 minutos. Não é o jogo que te faz melhor — é o hábito de pensar antes de agir.",
+"<b>Matemática mental 5 min:</b> multiplica por 7 na cabeça, calcula 15% de vários valores.",
+"<b>Dorme 8–9h hoje.</b> É no sono profundo que o cérebro transfere o aprendido para memória longa.",
+"<b>Aprende 1 palavra nova</b> e usa-a antes de hoje acabar.",
+"<b>Fazer perguntas é inteligência:</b> hoje, 3 perguntas \"porquê\" antes de aceitar uma explicação.",
+"<b>Joga xadrez ou um puzzle</b> 10 minutos. O jogo não te faz melhor — o hábito de pensar antes de agir é.",
 "<b>Reduz o ruído:</b> 30 min sem rede social. O tédio alimenta a criatividade e o foco profundo."
 ];
 const facts=[
@@ -623,16 +812,298 @@ const gkPerguntas=[
 ["Qual é a língua com mais falantes Nativos?","O mandarim (~940 milhões). Contando segundas línguas, o inglês lidera."],
 ["Onde fica o Monte Everest?","Na fronteira entre o Nepal e o Tibete (China), no Himalaia — 8,849 metros."]
 ];
-function renderFact(){
-  S.factsOff=S.factsOff||0;
-  $('#factOfDay').textContent=facts[(dseeds+S.factsOff)%facts.length];
+
+/* ---------- TREINOS ---------- */
+const planos={
+ iniciante:{
+  desc:"3 treinos por semana (ex.: segunda, quarta, sexta). Corpo inteiro em cada sessão. Sem equipamento obrigatório.",
+  dias:[
+   {nome:"Treino A",ex:[
+    ["Flexões de braços","3 séries × 8–12 reps","Apoia as mãos um pouco mais alargar que os ombros; corpo em linha reta. Se for difícil, joelhos no chão ou mãos apoiados numa mesa."],
+    ["Agachamentos","3 séries × 12–15 reps","Pés à largura dos ombros, desce como se fosses sentar, joelhos para fora. Costas retas."],
+    ["Remada na mesa (ou toalha na porta)","3 séries × 8–10 reps","Deita-te por baixo de uma mesa firme e puxa o corpo para cima. Quanto mais baixo o ângulo, mais difícil."],
+    ["Prancha","3 × 25–40 segundos","Cotovelos sob os ombros, abdómen apertado, ancas não sobem nem descem."],
+    ["Ponte de glúteos","3 séries × 12–15 reps","Deitado, sobe a anca apertando os glúteos. Segura 2s em cima."]]},
+   {nome:"Treino B",ex:[
+    ["Afundos (lunges)","3 séries × 8 por perna","Um pé à frente, desce o joelho de trás quase ao chão. Tronco ereto."],
+    ["Flexões inclinadas","3 séries × 10–12 reps","Mãos apoiados numa mesa/bancada alta. Vai descendo a altura ao longo das semanas."],
+    ["Superman","3 séries × 10–12 reps","Deitado de barriga para baixo, eleva braços e pernas ao mesmo tempo."],
+    ["Prancha lateral","2 × 20s por lado","Apoia um antebraço e o pé, corpo em linha reta."],
+    ["Elevação de pernas deitado","3 séries × 10 reps","Deitado, sobe as pernas até 90° sem descolar a zona lombar do chão."]]}
+  ]},
+ intermedio:{
+  desc:"4 treinos por semana: Empurrar / Puxar / Pernas+Core / Livre. Precisas de uma barra e de paralelas (ou mesa firme).",
+  dias:[
+   {nome:"Dia 1 — Empurrar",ex:[
+    ["Dips (paralelas)","4 séries × 6–10 reps","Inclina o tronco à frente para sentir o peito. Ombro a doer? Reduz a amplitude."],
+    ["Pike push-ups","3 séries × 8–12 reps","Anca alta, corpo em V, cabeça toca o chão entre as mãos."],
+    ["Flexões diamante","3 séries × 8–12 reps","Mãos juntas formando um losango. Foco no tríceps e peito interno."],
+    ["Flexão declinada (pés elevados)","3 séries × 8–12 reps","Pés numa cama/cadeira. Mais peito e ombros."],
+    ["Extensão de tríceps na barra baixa","3 séries × 8–10 reps"]]},
+   {nome:"Dia 2 — Puxar",ex:[
+    ["Dominadas (pull-ups)","4 séries × 4–8 reps","Pegada à largura dos ombros, sem baloiçar. Se não consegues: elástico ou negativas de 5s."],
+    ["Remada australiana","3 séries × 10–12 reps","Debaixo de uma barra baixa, puxa o peito até à barra."],
+    ["Remada a uma mão (mochila com livros)","3 séries × 8 por braço","Apoia-te numa cadeira e puxa com o braço, cotovelo junto ao corpo."],
+    ["Rosca bíceps com mochila","3 séries × 10 reps",""],
+    ["Face pulls com toalha na porta","2 séries × 12 reps",""]]},
+   {nome:"Dia 3 — Pernas + Core",ex:[
+    ["Pistol squat progressão","3 séries × 5–8 por perna","Agacha numa perna só com apoio; depois sozinho, até completo."],
+    ["Bulgarian split squats","3 séries × 8 por perna","Pé de trás elevado. O rei das pernas sem peso."],
+    ["Nordic curl (parceiro ou sofá)","3 séries × 5–8 reps","Joelhos fixos, desce o tronco devagar."],
+    ["Elevações de pernas suspenso","3 séries × 8–12 reps","Na barra, joelhos ao peito sem baloiçar."],
+    ["Prancha + toque no ombro","3 séries × 20 toques","Prancha estável, ombros paralelos ao chão."]]},
+   {nome:"Dia 4 — Livre / Fraco",ex:[
+    ["Repete o teu dia mais fraco","—","Escolhe o dia (empurrar/puxar/pernas) que menos treinaste e repete com +1 série."],
+    ["Trabalho de mobilidade","10 min","Ombros, ancas e tornozelos. O que não treinas, enrijece."]]}
+  ]},
+ avancado:{
+  desc:"5 treinos por semana com habilidade + força. Foco em dominadas lastradas, muscle-up, handstand e front lever.",
+  dias:[
+   {nome:"Habilidade — Muscle-up",ex:[
+    ["Explosive pull-ups (peito à barra)","5 séries × 3–5 reps","Puxa até a barra ficar na altura do peito."],
+    ["Dips profundos com transição","4 séries × 5 reps","Desce controlado, sobe com os punhos a rodar por cima da barra."],
+    ["Muscle-up negativo","3 séries × 3–5 reps","Do topo, desce devagar."],
+    ["Rosca invertida na barra baixa","3 × 8",""]]},
+   {nome:"Força — Puxar pesado",ex:[
+    ["Dominadas lastradas / com parceiro","5 séries × 3–6 reps",""],
+    ["Dominadas arqueira (archer)","4 séries × 4–6 por lado","Um braço esticado ao lado; prepara dominadas a um braço."],
+    ["Front lever tuck","5 × 10–15s segurados","Corpo em alavanca frontal, ancas em linha, joelhos ao peito."],
+    ["Face pulls pesados","3 × 12",""]]},
+   {nome:"Habilidade — Handstand",ex:[
+    ["Handstand contra a parede","5 × 30–45s","Punhos firmes, corpo em linha, costelas fechadas."],
+    ["Handstand livre (wall walks)","6 tentativas","Sai da parede devagar, recupera com uma perna. Frequência > volume."],
+    ["Pike push-ups elevados","3 × 8",""],
+    ["Handstand push-up negativo","3 × 3–5",""]]},
+   {nome:"Pernas explosivas",ex:[
+    ["Pistol squats completos lastrados","4 × 5–8 por perna",""],
+    ["Saltos verticais máximos","4 × 5","Amortecer rápido e saltar o máximo."],
+    ["Nordic curl completos","3 × 8",""],
+    ["Elevações de gémeos a uma perna em degrau","3 × 15",""]]},
+   {nome:"Core de aço",ex:[
+    ["L-sit na paralelas/barra","5 × 15–25s",""],
+    ["Toes-to-bar","4 × 8–12",""],
+    ["Hollow rocks + hollow hold","3 × 20 + 40s",""],
+    ["Planche lean","4 × 15s",""]]}
+  ]}
+};
+
+const missions=[
+"Faz 10 flexões em qualquer momento do dia — em 3 momentos diferentes, não de uma vez.",
+"Beba 2 copos de água antes de qualquer sumo ou refrigerante.",
+"Ambiente limpo, mente limpa: arruma o teu quarto ou mesa em 5 minutos.",
+"Manda mensagem a alguém da família só para saber como está. Sem motivo especial.",
+"Fica 2 minutos sem nada: sem telemóvel, sem música. Só pensa.",
+"Escreve: \"Esta semana eu vou…\" e guarda para reler no domingo.",
+"Corre, salta ou caminha rápido 10 minutos antes do banho.",
+"Explica em voz alta uma coisa que aprendeste esta semana, como se ensinares alguém."
+];
+
+const dseeds=dayOfYear(today);
+
+/* ---------- CHECKLIST ---------- */
+const items=[
+ ["sleep","Sono — dormir 8h ou mais","Registo no separador Sono"],
+ ["workout","Treino de calistenia","Completa a sessão do dia"],
+ ["food","Alimentação — 5 refeições + água","Come para crescer"],
+ ["bible","Bíblia — leitura + reflexão","Versículo do dia"],
+ ["mind","Estudo — conselho, puzzle, comunicação","Separador Mente"],
+ ["smoke","Sem fumo — marcar o dia","Separador Sem fumo"],
+];
+function renderChecklist(){
+  const c=$('#checklist');c.innerHTML='';
+  items.forEach(([k,t,d])=>{
+    const el=document.createElement('div');
+    el.className='check'+(D[k]?' done':'');
+    el.innerHTML=`<div class="box">${D[k]?'✓':''}</div><div><div class="t">${t}</div><div class="d">${d}</div></div>`;
+    el.onclick=()=>{
+      if(k==='smoke'){
+        if(D.smoke){D.smoke=false;delete S.smokeDays[TK]}
+        else{D.smoke=true;S.smokeDays[TK]=0}
+      }else D[k]=!D[k];
+      save();renderChecklist();renderRing();renderStreak();renderSmoke();
+    };
+    c.appendChild(el);
+  });
 }
+function renderRing(){
+  const n=items.filter(([k])=>D[k]).length,pct=Math.round(n/items.length*100);
+  $('#ringPct').textContent=pct+'%';
+  $('#ringArc').style.strokeDashoffset=276-(276*pct/100);
+}
+function renderStreak(){
+  let streak=0;const d=new Date();
+  const cnt=dt=>{const day=S.days[dkey(dt)];return day?items.filter(([k])=>day[k]).length:0};
+  if(cnt(d)<4)d.setDate(d.getDate()-1);
+  while(cnt(d)>=4&&streak<365){streak++;d.setDate(d.getDate()-1)}
+  $('#streakNum').textContent=streak;
+}
+function renderGreet(){
+  const h=today.getHours();
+  $('#greetMsg').textContent=h<12?"Bom dia.":h<18?"Boa tarde.":"Boa noite.";
+}
+
+/* ---------- CONSELHO / IDEIA / LIVRO ---------- */
+function renderConselho(){S.consOff=S.consOff||0;$('#conselho').textContent=conselhos[(dseeds+S.consOff)%conselhos.length];}
+function shuffleConselho(){S.consOff=(S.consOff||0)+1;save();renderConselho();}
+function renderIdeia(){S.ideiaOff=S.ideiaOff||0;$('#ideia').textContent=ideias[(dseeds+S.ideiaOff)%ideias.length];}
+function shuffleIdeia(){S.ideiaOff=(S.ideiaOff||0)+1;save();renderIdeia();}
+function renderLivro(){
+  S.livOff=S.livOff||0;
+  const [t,a,w,act]=livros[(dseeds+S.livOff)%livros.length];
+  $('#livroCard').innerHTML=`<h3 style="margin-top:0">${t} — <span class="muted">${a}</span></h3><p class="muted" style="font-size:.88rem">${w}</p><p style="margin-top:10px;font-size:.9rem"><b style="color:var(--accent)">Começa hoje:</b> ${act}</p>`;
+}
+function shuffleLivro(){S.livOff=(S.livOff||0)+1;save();renderLivro();}
+function renderBiblioteca(){
+  $('#biblioteca').innerHTML='<ul class="tips">'+livros.map(([t,a,w])=>`<li><b>${t}</b> — ${a}<br><span class="muted">${w}</span></li>`).join('')+'</ul>';
+}
+
+/* ---------- VERSÍCULO / MISSÃO ---------- */
+function renderVerse(){
+  const idx=(dseeds+S.versesOff)%versiculos.length;
+  const [v,r]=versiculos[idx];
+  $('#hojeVerse').textContent='"'+v+'"';$('#hojeRef').textContent='— '+r;
+  $('#bibliaVerse').textContent='"'+v+'"';$('#bibliaRef').textContent='— '+r;
+  $('#reflexao').innerHTML=reflexoes[idx%reflexoes.length];
+}
+function shuffleVerse(){S.versesOff++;save();renderVerse();}
+function renderMission(){$('#missao').textContent=missions[dseeds%missions.length];}
+
+/* ---------- CULTURA GERAL / CURIOSIDADES ---------- */
+function renderFact(){S.factsOff=S.factsOff||0;$('#factOfDay').textContent=facts[(dseeds+S.factsOff)%facts.length];}
 function shuffleFact(){S.factsOff=(S.factsOff||0)+1;save();renderFact();}
 function renderGk(){
   const [q,a]=gkPerguntas[dseeds%gkPerguntas.length];
-  $('#gkQ').textContent=q;$('#gkA').textContent='💡 '+a;$('#gkA').style.display='none';
+  $('#gkQ').textContent=q;$('#gkA').textContent=a;$('#gkA').style.display='none';
 }
 function revealGk(){$('#gkA').style.display='block'}
+
+/* ---------- SONO ---------- */
+function parseT(s){const[a,b]=s.split(':').map(Number);return a*60+b}
+function saveSleep(){
+  const bt=$('#bedT').value,wt=$('#wakeT').value;
+  if(!bt||!wt)return;
+  const h=((parseT(wt)-parseT(bt)+1440)%1440)/60;
+  S.sleep.push({d:TK,bed:bt,wake:wt,h:Math.round(h*10)/10});
+  if(S.sleep.length>30)S.sleep=S.sleep.slice(-30);
+  save();renderSleep();
+}
+function renderSleep(){
+  const last=S.sleep.slice(-7);
+  $('#sleepBars').innerHTML=last.map(l=>{
+    const hPct=Math.min(100,l.h/12*100);
+    const col=l.h>=8?'var(--accent)':'var(--bad)';
+    return `<div class="b"><div style="font-size:.65rem;font-weight:700">${l.h}h</div><div class="bar" style="height:${hPct}%;background:${col}"></div><div class="lbl">${l.d.slice(5)}</div></div>`;
+  }).join('')||'<p class="muted">Sem registos ainda — guarda o teu primeiro sono acima.</p>';
+  if(last.length){
+    const avg=last.reduce((s,x)=>s+x.h,0)/last.length;
+    $('#sleepAvg').innerHTML=`Média dos últimos ${last.length} registos: <b style="color:${avg>=8?'var(--accent)':'var(--bad)'}">${avg.toFixed(1).replace('.',',')}h</b> — ${avg>=8?"dentro do alvo":"abaixo do alvo de 8h"}`;
+  }else $('#sleepAvg').innerHTML='';
+  if(S.sleep.length){
+    const l=S.sleep[S.sleep.length-1];
+    const ok=l.h>=8;
+    $('#sleepResult').innerHTML=`<span class="tag ${ok?'g':'o'}">${l.h}h de sono</span> <span class="muted" style="margin-left:8px">${ok?"Excelente. Corpo e cérebro agradeceram.":"Pouco. Tenta deitar 30–45 min mais cedo amanhã."}</span>`;
+  }
+}
+
+/* ---------- TREINO ---------- */
+let curLevel=(()=>{try{return localStorage.getItem('elevate_level')||'iniciante'}catch(e){return'iniciante'}})();
+function setLevel(l){
+  curLevel=l;try{localStorage.setItem('elevate_level',l)}catch(e){}
+  document.querySelectorAll('#levelTabs .pill').forEach(p=>p.classList.toggle('on',p.dataset.l===l));
+  renderExercises();
+}
+$('#levelTabs').addEventListener('click',e=>{const p=e.target.closest('.pill');if(p)setLevel(p.dataset.l)});
+function curDayIdx(){
+  const plan=planos[curLevel];
+  const def=dseeds%plan.dias.length;
+  const sel=S.exDay[curLevel];
+  return (sel==null||sel>=plan.dias.length)?def:sel;
+}
+function renderExercises(){
+  const plan=planos[curLevel];
+  $('#levelDesc').textContent=plan.desc;
+  const dt=$('#dayTabs');dt.innerHTML='';
+  plan.dias.forEach((d,i)=>{
+    const p=document.createElement('button');
+    p.className='pill'+(i===curDayIdx()?' on':'');
+    p.textContent=d.nome;
+    p.onclick=()=>{S.exDay[curLevel]=i;save();renderExercises();};
+    dt.appendChild(p);
+  });
+  const day=plan.dias[curDayIdx()];
+  $('#exDate').textContent=day.nome;
+  const Skey=TK+'_'+curLevel+'_'+curDayIdx();S.ex[Skey]=S.ex[Skey]||{};
+  const list=$('#exList');list.innerHTML='';
+  day.ex.forEach(([nome,series,dica],i)=>{
+    const done=S.ex[Skey][i];
+    const el=document.createElement('div');
+    el.className='ex'+(done?' done':'');
+    el.innerHTML=`<div class="box">${done?'✓':''}</div><div><b>${nome}</b> <span class="muted">· ${series}</span>${dica?`<div class="info">💡 ${dica}</div>`:''}</div>`;
+    el.onclick=()=>{S.ex[Skey][i]=!S.ex[Skey][i];save();renderExercises();};
+    list.appendChild(el);
+  });
+}
+
+/* ---------- PERFIL ---------- */
+function calcProfile(){
+  S.profile.h=+$('#hIn').value||175;
+  S.profile.w=+$('#wIn').value||60;
+  save();
+  const m=S.profile.h/100,w=S.profile.w;
+  const bmi=w/(m*m);
+  const bmiTxt=bmi<18.5?"abaixo do peso — come ainda mais":bmi<=25?"normal — espaço perfeito para crescer":"acima do normal — foca proteína e treino";
+  const pLow=Math.round(w*1.6),pHigh=Math.round(w*2);
+  const kcalLow=Math.round((w*30+200)/100)*100,kcalHigh=kcalLow+600;
+  $('#profileOut').innerHTML=`
+    <div class="row">
+      <div class="stat"><b>${bmi.toFixed(1).replace('.',',')}</b><span>IMC — ${bmiTxt}</span></div>
+      <div class="stat"><b>${pLow}–${pHigh} g</b><span>proteína/dia (alvo p/ crescer)</span></div>
+      <div class="stat"><b>~${kcalLow.toLocaleString('pt')}–${kcalHigh.toLocaleString('pt')}</b><span>kcal/dia para crescer</span></div>
+    </div>
+    <p class="muted" style="margin-top:10px">Com ${w} kg: ${pHigh} g de proteína ≈ 4 ovos + 1 copo de leite + 1 lata de atum + feijão no almoço. Atingível todos os dias.</p>`;
+}
+
+/* ---------- ÁGUA ---------- */
+function renderWater(){
+  const w=S.water[TK]||0;S.water[TK]=w;
+  const g=$('#glasses');g.innerHTML='';
+  $('#waterCount').textContent=w+'/8 copos';
+  for(let i=0;i<8;i++){
+    const el=document.createElement('div');
+    el.className='glass'+(i<w?' full':'');
+    el.onclick=()=>{S.water[TK]=i+1===w?i:i+1;save();renderWater()};
+    g.appendChild(el);
+  }
+}
+
+/* ---------- PUZZLE ---------- */
+const pz=puzzles[dseeds%puzzles.length];
+$('#puzzleQ').textContent=pz.q;
+$('#comChallenge').textContent=comChallenges[dseeds%comChallenges.length];
+$('#iqTip').innerHTML=iqTips[dseeds%iqTips.length];
+function checkPuzzle(){
+  const v=$('#puzzleA').value.trim().toLowerCase().replace(/\s+/g,'');
+  const ok=pz.a.some(a=>a.toLowerCase().replace(/\s+/g,'')===v);
+  if(ok&&!D.pz){D.pz=1;save();}
+  $('#puzzleMsg').innerHTML=ok
+    ?'<span class="tag g">Correto.</span> <span class="muted">O teu cérebro acabou de ganhar uma conexão nova.</span>'
+    :'<span class="tag o">Quase.</span> <span class="muted">Pensa nos padrões — a diferença entre os números costuma ser a chave.</span>';
+}
+$('#puzzleA').addEventListener('keydown',e=>{if(e.key==='Enter')checkPuzzle()});
+
+/* ---------- TIMER DE FOCO ---------- */
+let tmr={left:1500,id:null};
+function timerRender(){$('#timerDisp').textContent=String(Math.floor(tmr.left/60)).padStart(2,'0')+':'+String(tmr.left%60).padStart(2,'0')}
+function timerToggle(){
+  if(tmr.id){clearInterval(tmr.id);tmr.id=null;$('#timerGo').textContent='Retomar';return}
+  if(tmr.left<=0)tmr.left=1500;
+  $('#timerGo').textContent='Pausar';
+  tmr.id=setInterval(()=>{
+    tmr.left--;timerRender();
+    if(tmr.left<=0){clearInterval(tmr.id);tmr.id=null;$('#timerGo').textContent='Iniciar';$('#timerMsg').textContent='Sessão concluída. Descansa 5 minutos — o mereces.'}
+  },1000);
+}
+function timerReset(){if(tmr.id)clearInterval(tmr.id);tmr.id=null;tmr.left=1500;timerRender();$('#timerGo').textContent='Iniciar';$('#timerMsg').textContent='25 minutos de trabalho profundo + 5 de descanso (Pomodoro). Telemóvel longe.'}
 
 /* ---------- SEM FUMO ---------- */
 function dateVal(){return $('#smokeDate').value||TK}
@@ -670,12 +1141,12 @@ function renderSmoke(){
   if(!$('#smokeDate').value)$('#smokeDate').value=TK;
   const t=S.smokeDays[TK];
   $('#smokeNo').className='btn'+(t===0?'':' off');
-  $('#smokeNo').textContent=t===0?'✓ Dia sem fumo (marcado)':'✓ Marcar: dia sem fumo';
+  $('#smokeNo').textContent=t===0?'Dia sem fumo (marcado)':'Marcar: dia sem fumo';
   $('#smokeYes').className='btn'+(t===1?'':' off');
-  $('#smokeYes').textContent=t===1?'💨 Hoje fumei (marcado)':'💨 Marquei: fumei hoje';
+  $('#smokeYes').textContent=t===1?'Hoje fumei (marcado)':'Marcar: fumei hoje';
   const cur=smokeCur();
   $('#smokeCur').textContent=cur==null?'—':cur;
-  $('#smokeCurLbl').textContent=cur==null?'define a data de início em ⚙️ Configuração':(t===1?'fumou hoje — a corrente recomeça amanhã':'dias seguidos sem fumar 🔥');
+  $('#smokeCurLbl').textContent=cur==null?'define a data de início em Configuração':(t===1?'fomou hoje — a corrente recomeça amanhã':'dias seguidos sem fumo');
   const st=smokeStats();
   if(st){
     $('#smokeTotal').textContent=st.total;
@@ -683,7 +1154,7 @@ function renderSmoke(){
     if(st.lastSmoked){
       const dd=Math.round((parseD(TK)-parseD(st.lastSmoked))/864e5);
       $('#smokeLast').textContent=st.lastSmoked.slice(5)+(dd===0?' (hoje)':' · há '+dd+'d');
-    }else $('#smokeLast').textContent='nunca! 🎉';
+    }else $('#smokeLast').textContent='nunca';
     $('#smokeSave').textContent=st.pdq?('€ '+(st.total*st.pqd).toFixed(2).replace('.',',')):'—';
   }else{$('#smokeTotal').textContent='—';$('#smokeBest').textContent='—';$('#smokeLast').textContent='—';$('#smokeSave').textContent='—'}
 }
@@ -701,251 +1172,8 @@ function saveSmokeCfg(){
   save();renderSmoke();renderRecords();
 }
 
-const planos={
- iniciante:{
-  desc:"3 treinos por semana (ex.: segunda, quarta, sexta). Corpo inteiro em cada sessão. Sem equipamento obrigatório.",
-  dias:[
-   {nome:"Treino A",ex:[
-    ["Flexões de braços","3 séries × 8–12 reps","Apoia as mãos um pouco mais alargar que os ombros; corpo em linha reta. Se for difícil, faz com joelhos no chão ou mãos apoiadas numa mesa."],
-    ["Agachamentos","3 séries × 12–15 reps","Pés à largura dos ombros, desce como se fosses sentar, joelhos para fora. Costas retas."],
-    ["Remada na mesa (ou toalha na porta)","3 séries × 8–10 reps","Deita-te por baixo de uma mesa firme e puxa o corpo para cima. Quanto mais baixo o ângulo, mais difícil."],
-    ["Prancha","3 × 25–40 segundos","Cotovelos sob os ombros, abdómen apertado, ancas não sobem nem descem."],
-    ["Ponte de glúteos","3 séries × 12–15 reps","Deitado, sobe a anca apertando os glúteos. Segura 2s em cima."]]},
-   {nome:"Treino B",ex:[
-    ["Afundos (lunges)","3 séries × 8 por perna","Um pé à frente, desce o joelho de trás quase ao chão. Tronco ereto."],
-    ["Flexões inclinadas","3 séries × 10–12 reps","Mãos apoiados numa mesa/bancada alta. Vai descendo a altura ao longo das semanas."],
-    ["Superman","3 séries × 10–12 reps","Deitado de barriga para baixo, eleva braços e pernas ao mesmo tempo. Fortalece a zona lombar."],
-    ["Prancha lateral","2 × 20s por lado","Apoia um antebraço e o pé, corpo em linha reta."],
-    ["Elevação de pernas deitado","3 séries × 10 reps","Deitado, sobe as pernas até 90° sem descolar a zona lombar do chão."]]}
-  ]},
- intermedio:{
-  desc:"4 treinos por semana: Empurrar / Puxar / Pernas+Core / Livre. Precisas de uma barra (ou porta) e de paralelas (ou mesa firme).",
-  dias:[
-   {nome:"Dia 1 — Empurrar",ex:[
-    ["Dips (paralelas)","4 séries × 6–10 reps","Inclina o tronco à frente para sentir o peito. Ombro a doer? Reduz a amplitude."],
-    ["Pike push-ups","3 séries × 8–12 reps","Anca alta, corpo em V, cabeça toca o chão entre as mãos. Constrói ombros para handstand."],
-    ["Flexões diamante","3 séries × 8–12 reps","Mãos juntas formando um losango. Foco no tríceps e peito interno."],
-    ["Flexão declinada (pés elevados)","3 séries × 8–12 reps","Pés numa cama/cadeira. Mais peito e ombros."],
-    ["Extensão de tríceps na barra baixa","3 séries × 8–10 reps"]]},
-   {nome:"Dia 2 — Puxar",ex:[
-    ["Dominadas (pull-ups)","4 séries × 4–8 reps","Pegada à largura dos ombros. Sem baloiçar. Se não consegues: usa elástico ou desce devagar (negativas de 5s)."],
-    ["Remada australiana","3 séries × 10–12 reps","Debaixo de uma barra baixa, puxa o peito até à barra."],
-    ["Remada a uma mão (mochila com livros)","3 séries × 8 por braço","Apoia-te numa cadeira e puxa com o braço, cotovelo junto ao corpo."],
-    ["Rosca bíceps com mochila","3 séries × 10 reps"],
-    ["Face pulls com toalha na porta","2 séries × 12 reps"]]},
-   {nome:"Dia 3 — Pernas + Core",ex:[
-    ["Pistol squat progressão","3 séries × 5–8 por perna","Agacha numa perna só até conseguir com apoio; depois sozinho, aos poucos, até completo."],
-    ["Bulgarian split squats","3 séries × 8 por perna","Pé de trás elevado. O rei das pernas sem peso."],
-    ["Nordic curl (parceiro ou sofá)","3 séries × 5–8 reps","Joelhos fixos, desce o tronco devagar. Isquiotibiais de aço."],
-    ["Elevações de pernas suspenso","3 séries × 8–12 reps","Na barra, joelhos ao peito sem baloiçar."],
-    ["Prancha + toque no ombro","3 séries × 20 toques","Prancha estável, ombros paralelos ao chão."]]},
-   {nome:"Dia 4 — Livre / Fraco",ex:[
-    ["Repete o teu dia mais fraco","—","Escolhe o dia (empurrar/puxar/pernas) que menos treinaste e repete com +1 série nos exercícios base."],
-    ["Trabalho de mobilidade","10 min","Ombros, ancas e tornozelos. O que não treinas, enrijece."]]}
-  ]},
- avancado:{
-  desc:"5 treinos por semana com habilidade + força. Foco em dominadas lastradas, muscle-up, handstand e front lever.",
-  dias:[
-   {nome:"Habilidade — Muscle-up",ex:[
-    ["Explosive pull-ups (peito à barra)","5 séries × 3–5 reps","Puxa até a barra ficar na altura do peito — é o músculo do muscle-up."],
-    ["Dips profundos com transição","4 séries × 5 reps","Desce controlado, sobe com os punhos a rodar por cima da barra."],
-    ["Muscle-up negativo","3 séries × 3–5 reps","Do topo, desce devagar. Constrói a força que falta."],
-    ["Rosca invertida na barra baixa","3 × 8"]]},
-   {nome:"Força — Puxar pesado",ex:[
-    ["Dominadas lastradas / com parceiro","5 séries × 3–6 reps"],
-    ["Dominadas arqueira (archer)","4 séries × 4–6 por lado","Um braço esticado ao lado; prepara dominadas a um braço."],
-    ["Front lever tuck","5 × 10–15s segurados","Corpo em alavanca frontal, ancas em linha, joelhos ao peito — abre a forma aos poucos."],
-    ["Face pulls pesados","3 × 12"]]},
-   {nome:"Habilidade — Handstand",ex:[
-    ["Handstand contra a parede","5 × 30–45s","Punhos firmes, corpo em linha, costelas fechadas."],
-    ["Handstand livre (wall walks)","6 tentativas","Sai da parede devagar, recupera com uma perna. Frequência > volume."],
-    ["Pike push-ups elevados","3 × 8"],
-    ["Handstand push-up negativo","3 × 3–5"]]},
-   {nome:"Pernas explosivas",ex:[
-    ["Pistol squats completos lastrados","4 × 5–8 por perna"],
-    ["Saltos verticais máximos","4 × 5","Amortecer rápido e saltar o máximo. Qualidade, não cansaço."],
-    ["Nordic curl completos","3 × 8"],
-    ["Elevações de gémeos a uma perna em degrau","3 × 15"]]},
-   {nome:"Core de aço",ex:[
-    ["L-sit na paralelas/barra","5 × 15–25s"],
-    ["Toes-to-bar","4 × 8–12"],
-    ["Hollow rocks + hollow hold","3 × 20 + 40s"],
-    ["Planche lean","4 × 15s"]]}
-  ]}
-};
-
-const items=[
- ["sleep","😴 Sono — dormir 8h ou mais","Regista no separador Sono"],
- ["workout","💪 Treino de calistenia","Completa a sessão do dia"],
- ["food","🍽️ Alimentação — 5 refeições + água","Come para crescer"],
- ["bible","📖 Bíblia — leitura + reflexão","Versículo do dia na app"],
- ["mind","🧠 Estudo — puzzle, cultura geral + comunicação","Separador Estudos"],
- ["smoke","🚭 Sem fumo — marcar o dia","Separador 🚭 Sem Fumo"],
-];
-function renderChecklist(){
-  const c=$('#checklist');c.innerHTML='';
-  items.forEach(([k,t,d])=>{
-    const el=document.createElement('div');
-    el.className='check'+(D[k]?' done':'');
-    el.innerHTML=`<div class="box">${D[k]?'✓':''}</div><div><div class="t">${t}</div><div class="d">${d}</div></div>`;
-    el.onclick=()=>{
-      if(k==='smoke'){
-        if(D.smoke){D.smoke=false;delete S.smokeDays[TK]}
-        else{D.smoke=true;S.smokeDays[TK]=0}
-      }else D[k]=!D[k];
-      save();renderChecklist();renderRing();renderStreak();renderSmoke();
-    };
-    c.appendChild(el);
-  });
-}
-function renderRing(){
-  const n=items.filter(([k])=>D[k]).length,pct=Math.round(n/items.length*100);
-  $('#ringPct').textContent=pct+'%';
-  $('#ringArc').style.strokeDashoffset=295-(295*pct/100);
-}
-function renderStreak(){
-  let streak=0;const d=new Date();
-  const cnt=dt=>{const day=S.days[dkey(dt)];return day?items.filter(([k])=>day[k]).length:0};
-  if(cnt(d)<4)d.setDate(d.getDate()-1);
-  while(cnt(d)>=4&&streak<365){streak++;d.setDate(d.getDate()-1)}
-  $('#streakNum').textContent=streak;
-}
-function renderGreet(){
-  const h=today.getHours();
-  $('#greetMsg').textContent=h<12?"Bom dia! 💪":h<18?"Boa tarde! 🔥":"Boa noite! 🌙";
-}
-
-const missions=[
-"Faz 10 flexões em qualquer momento do dia — em 3 momentos diferentes, não de uma vez.",
-"Beba 2 copos de água antes de qualquer sumo ou refrigerante.",
-"Ambiente limpo, mente limpa: arruma o teu quarto ou mesa em 5 minutos.",
-"Manda mensagem a alguém da família só para saber como está. Sem motivo especial.",
-"Fica 2 minutos sem nada: sem telemóvel, sem música. Só pensa. O cérebro adora isto.",
-"Termina uma frase por escrito: \"Esta semana eu vou…\" e guarda para reler no domingo.",
-"Corre, salta ou caminha rápido 10 minutos antes do banho.",
-"Explica em voz alta uma coisa que aprendeste esta semana, como se ensinares alguém."
-];
-const dseeds=dayOfYear(today);
-function renderVerse(){
-  const idx=(dseeds+S.versesOff)%versiculos.length;
-  const [v,r]=versiculos[idx];
-  $('#hojeVerse').textContent='"'+v+'"';$('#hojeRef').textContent='— '+r;
-  $('#bibliaVerse').textContent='"'+v+'"';$('#bibliaRef').textContent='— '+r;
-  $('#reflexao').innerHTML=reflexoes[idx%reflexoes.length];
-}
-function shuffleVerse(){S.versesOff++;save();renderVerse();}
-function renderMission(){$('#missao').textContent=missions[dseeds%missions.length];}
-
-function parseT(s){const[a,b]=s.split(':').map(Number);return a*60+b}
-function saveSleep(){
-  const bt=$('#bedT').value,wt=$('#wakeT').value;
-  if(!bt||!wt)return;
-  const h=((parseT(wt)-parseT(bt)+1440)%1440)/60;
-  S.sleep.push({d:TK,bed:bt,wake:wt,h:Math.round(h*10)/10});
-  if(S.sleep.length>30)S.sleep=S.sleep.slice(-30);
-  save();renderSleep();
-}
-function renderSleep(){
-  const last=S.sleep.slice(-7);
-  $('#sleepBars').innerHTML=last.map(l=>{
-    const hPct=Math.min(100,l.h/12*100);
-    const col=l.h>=8?'var(--accent)':'#e05c5c';
-    return `<div class="b"><div style="font-size:.65rem;font-weight:700">${l.h}h</div><div class="bar" style="height:${hPct}%;background:${col}"></div><div class="lbl">${l.d.slice(5)}</div></div>`;
-  }).join('')||'<p class="muted">Sem registos ainda — guarda o teu primeiro sono acima.</p>';
-  if(last.length){
-    const avg=last.reduce((s,x)=>s+x.h,0)/last.length;
-    $('#sleepAvg').innerHTML=`Média dos últimos ${last.length} registos: <b style="color:${avg>=8?'var(--accent)':'#e05c5c'}">${avg.toFixed(1).replace('.',',')}h</b> — ${avg>=8?"dentro do alvo ✅":"abaixo do alvo de 8h"}`;
-  }else $('#sleepAvg').innerHTML='';
-  if(S.sleep.length){
-    const l=S.sleep[S.sleep.length-1];
-    const ok=l.h>=8;
-    $('#sleepResult').innerHTML=`<span class="tag ${ok?'g':'o'}">${l.h}h de sono</span> <span class="muted" style="margin-left:8px">${ok?"Excelente! O corpo e o cérebro agradeceram.":"Pouco. Tenta deitar 30–45 min mais cedo amanhã."}</span>`;
-  }
-}
-
-let curLevel=(()=>{try{return localStorage.getItem('elevate_level')||'iniciante'}catch(e){return'iniciante'}})();
-function setLevel(l){
-  curLevel=l;try{localStorage.setItem('elevate_level',l)}catch(e){}
-  document.querySelectorAll('#levelTabs .pill').forEach(p=>p.classList.toggle('on',p.dataset.l===l));
-  renderExercises();
-}
-$('#levelTabs').addEventListener('click',e=>{const p=e.target.closest('.pill');if(p)setLevel(p.dataset.l)});
-function curDayIdx(){
-  const plan=planos[curLevel];
-  const def=dseeds%plan.dias.length;
-  const sel=S.exDay[curLevel];
-  return (sel==null||sel>=plan.dias.length)?def:sel;
-}
-function renderExercises(){
-  const plan=planos[curLevel];
-  $('#levelDesc').textContent=plan.desc;
-  const dt=$('#dayTabs');dt.innerHTML='';
-  plan.dias.forEach((d,i)=>{
-    const p=document.createElement('button');
-    p.className='pill'+(i===curDayIdx()?' on':'');
-    p.textContent=d.nome;
-    p.onclick=()=>{S.exDay[curLevel]=i;save();renderExercises();};
-    dt.appendChild(p);
-  });
-  const day=plan.dias[curDayIdx()];
-  $('#exDate').textContent='· '+day.nome;
-  const Skey=TK+'_'+curLevel+'_'+curDayIdx();S.ex[Skey]=S.ex[Skey]||{};
-  const list=$('#exList');list.innerHTML='';
-  day.ex.forEach(([nome,series,dica],i)=>{
-    const done=S.ex[Skey][i];
-    const el=document.createElement('div');
-    el.className='ex'+(done?' done':'');
-    el.innerHTML=`<div class="box">${done?'✓':''}</div><div><b>${nome}</b> <span class="muted">· ${series}</span>${dica?`<div class="info">💡 ${dica}</div>`:''}</div>`;
-    el.onclick=()=>{S.ex[Skey][i]=!S.ex[Skey][i];save();renderExercises();};
-    list.appendChild(el);
-  });
-}
-
-function calcProfile(){
-  S.profile.h=+$('#hIn').value||175;
-  S.profile.w=+$('#wIn').value||60;
-  save();
-  const m=S.profile.h/100,w=S.profile.w;
-  const bmi=w/(m*m);
-  const bmiTxt=bmi<18.5?"abaixo do peso — come ainda mais":bmi<=25?"normal — espaço perfeito para crescer":"acima do normal — foca proteína e treino";
-  const pLow=Math.round(w*1.6),pHigh=Math.round(w*2);
-  const kcalLow=Math.round((w*30+200)/100)*100,kcalHigh=kcalLow+600;
-  $('#profileOut').innerHTML=`
-    <div class="row">
-      <div class="stat"><b>${bmi.toFixed(1).replace('.',',')}</b><span>IMC — ${bmiTxt}</span></div>
-      <div class="stat"><b>${pLow}–${pHigh} g</b><span>proteína/dia (alvo p/ crescer)</span></div>
-      <div class="stat"><b>~${kcalLow.toLocaleString('pt')}–${kcalHigh.toLocaleString('pt')}</b><span>kcal/dia para crescer</span></div>
-    </div>
-    <p class="muted" style="margin-top:10px">Com ${w} kg: ${pHigh} g de proteína ≈ 4 ovos + 1 copo de leite + 1 lata de atum + feijão no almoço. É atingível todos os dias.</p>`;
-}
-function renderWater(){
-  const w=S.water[TK]||0;S.water[TK]=w;
-  const g=$('#glasses');g.innerHTML='';
-  $('#waterCount').textContent=w+'/8 copos';
-  for(let i=0;i<8;i++){
-    const el=document.createElement('div');
-    el.className='glass'+(i<w?' full':'');
-    el.onclick=()=>{S.water[TK]=i+1===w?i:i+1;save();renderWater()};
-    g.appendChild(el);
-  }
-}
-
-const pz=puzzles[dseeds%puzzles.length];
-$('#puzzleQ').textContent=pz.q;
-$('#comChallenge').textContent=comChallenges[dseeds%comChallenges.length];
-$('#iqTip').innerHTML=iqTips[dseeds%iqTips.length];
-function checkPuzzle(){
-  const v=$('#puzzleA').value.trim().toLowerCase().replace(/\s+/g,'');
-  const ok=pz.a.some(a=>a.toLowerCase().replace(/\s+/g,'')===v);
-  if(ok&&!D.pz){D.pz=1;save();}
-  $('#puzzleMsg').innerHTML=ok
-    ?'<span class="tag g">✓ Correto!</span> <span class="muted">O teu cérebro acabou de ganhar uma conexão nova.</span>'
-    :'<span class="tag o">Quase!</span> <span class="muted">Pensa nos padrões — a diferença entre os números costuma ser a chave. Amanhã há outro.</span>';
-}
-$('#puzzleA').addEventListener('keydown',e=>{if(e.key==='Enter')checkPuzzle()});
-
 /* ---------- PROGRESSO ---------- */
-const HEAT=['#1a1e28','#3d3320','#6b5426','#99762f','#c4913a','#e8b054','#f7cf7a'];
+const HEAT=['#191d24','#3d3320','#6b5426','#99762f','#b08a45','#c9a15e','#e0b878'];
 function countDayOf(k){const day=S.days[k];return day?items.filter(([x])=>day[x]).length:0}
 function bestStreak(){
   let best=0,run=0,prev=null;
@@ -966,8 +1194,8 @@ function renderHeat(){
     const n=countDayOf(dkey(d));
     const c=document.createElement('div');
     c.className='heatcell';
-    c.style.background=HEAT[n];
-    c.title=d.toLocaleDateString('pt-PT',{day:'numeric',month:'short'})+' — '+n+'/5 hábitos';
+    c.style.background=HEAT[Math.min(n,HEAT.length-1)];
+    c.title=d.toLocaleDateString('pt-PT',{day:'numeric',month:'short'})+' — '+n+'/6 hábitos';
     frag.appendChild(c);
   }
   g.appendChild(frag);
@@ -1007,27 +1235,65 @@ function renderWeights(){
     <path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     ${pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="var(--accent)"/>`).join('')}
   </svg>
-  <p class="muted" style="margin-top:6px">${last.kg} kg hoje · <b style="color:${up?'var(--good)':'#e05c5c'}">${up?'+':''}${diff} kg</b> desde ${first.d.slice(5)}.</p>`;
+  <p class="muted" style="margin-top:6px">${last.kg} kg hoje · <b style="color:${up?'var(--good)':'var(--bad)'}">${up?'+':''}${diff} kg</b> desde ${first.d.slice(5)}.</p>`;
 }
 function renderRecords(){
   const workouts=Object.keys(S.days).filter(k=>S.days[k].workout).length;
-  const puzzles=Object.keys(S.days).filter(k=>S.days[k].pz).length;
+  const puzzlesN=Object.keys(S.days).filter(k=>S.days[k].pz).length;
   const nights=S.sleep.filter(x=>x.h>=8).length;
   const cur=smokeCur();
   $('#records').innerHTML=
-    `<div class="stat"><b>🔥 ${bestStreak()}</b><span>melhor sequência (dias)</span></div>`+
+    `<div class="stat"><b>${bestStreak()}</b><span>melhor sequência (dias)</span></div>`+
     `<div class="stat"><b>${workouts}</b><span>treinos concluídos</span></div>`+
-    `<div class="stat"><b>${puzzles}</b><span>puzzles resolvidos</span></div>`+
+    `<div class="stat"><b>${puzzlesN}</b><span>puzzles resolvidos</span></div>`+
     `<div class="stat"><b>${nights}</b><span>noites com 8h+</span></div>`+
-    `<div class="stat"><b>🚭 ${cur==null?'—':cur}</b><span>dias sem fumo (corrente)</span></div>`;
+    `<div class="stat"><b>${cur==null?'—':cur}</b><span>dias sem fumo (corrente)</span></div>`;
 }
 function renderStats(){renderHeat();renderWeek();renderWeights();renderRecords();}
 
+/* ---------- DADOS ---------- */
+function exportData(){
+  const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='elevate-dados.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function importData(inp){
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const P=JSON.parse(r.result);
+      Object.keys(P).forEach(k=>S[k]=P[k]);
+      S.days=S.days||{};S.sleep=S.sleep||[];S.water=S.water||{};S.ex=S.ex||{};
+      S.weights=S.weights||[];S.exDay=S.exDay||{};S.smokeDays=S.smokeDays||{};S.smoke=S.smoke||{};
+      S.profile=S.profile||{h:175,w:60};
+      D=S.days[TK]=S.days[TK]||{};
+      save();renderAll();
+    }catch(e){}
+    inp.value='';
+  };
+  r.readAsText(f);
+}
+
+/* ---------- RENDER TUDO / INIT ---------- */
+function renderAll(){
+  renderChecklist();renderRing();renderStreak();
+  renderVerse();renderMission();
+  renderConselho();renderIdeia();renderLivro();renderBiblioteca();
+  renderFact();renderGk();
+  renderSleep();renderExercises();
+  $('#hIn').value=S.profile.h;$('#wIn').value=S.profile.w;calcProfile();
+  renderWater();renderSmoke();renderStats();
+  timerReset();
+}
+
 $('#dateline').textContent=today.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})+' · '+today.getFullYear();
-$('#hIn').value=S.profile.h;$('#wIn').value=S.profile.w;
-calcProfile();
-renderGreet();renderChecklist();renderRing();renderStreak();
-renderVerse();renderMission();renderSleep();renderExercises();renderWater();renderFact();renderGk();renderSmoke();renderStats();
+renderGreet();
+renderAll();
+
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
   const hadCtl=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl)location.reload()});
